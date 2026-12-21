@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="pl" data-theme="light">
+<html lang="pl" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Wydatki" />
-  <meta name="theme-color" content="#F5F5F7" id="metaThemeColor" />
-  <title>Wydatki — Planer Miesięczny i Roczny</title>
+  <meta name="theme-color" content="#0B0C10" id="metaThemeColor" />
+  <title>Wydatki - Planer Miesięczny i Roczny</title>
   <style>
     /* ==========================================================================
-       1. APPLE HIG DESIGN SYSTEM (STUDIO LIGHT DEFAULT & MIDNIGHT VELVET DARK)
+       1. APPLE HIG DESIGN SYSTEM (MIDNIGHT VELVET DARK & APPLE STUDIO LIGHT)
        ========================================================================== */
     :root {
       --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -20,18 +20,18 @@
       --card: #FFFFFF;
       --surface: #F2F2F7;
       --surface-hover: #E5E5EA;
-      --glass: rgba(245, 245, 247, 0.82);
-      --tooltip-bg: rgba(28, 28, 30, 0.90);
+      --glass: rgba(245, 245, 247, 0.84);
+      --tooltip-bg: rgba(28, 28, 30, 0.92);
       --tooltip-fg: #FFFFFF;
       --seg-bg: rgba(118, 118, 128, 0.12);
       --seg-thumb: #FFFFFF;
-      --backdrop: rgba(0, 0, 0, 0.34);
+      --backdrop: rgba(0, 0, 0, 0.36);
 
       --text: #1D1D1F;
       --muted: #6E6E73;
       --subtle: #AEAEB2;
       --line: rgba(60, 60, 67, 0.10);
-      --card-border: rgba(0, 0, 0, 0.03);
+      --card-border: rgba(0, 0, 0, 0.035);
 
       --shadow-card: 0 6px 28px rgba(0, 0, 0, 0.045), 0 1px 3px rgba(0, 0, 0, 0.025);
       --shadow-thumb: 0 2px 8px rgba(0, 0, 0, 0.10), 0 1px 2px rgba(0, 0, 0, 0.05);
@@ -41,9 +41,9 @@
       --blue-hover: #0077ED;
       --blue-soft: rgba(0, 113, 227, 0.11);
 
-      --green: #28CD41;
-      --green-text: #177D29;
-      --green-soft: rgba(40, 205, 65, 0.13);
+      --green: #30D158;
+      --green-text: #167928;
+      --green-soft: rgba(48, 209, 88, 0.14);
 
       --amber: #FF9F0A;
       --amber-text: #AD5E00;
@@ -69,12 +69,12 @@
       --card: #151821;
       --surface: #1E222F;
       --surface-hover: #282D3E;
-      --glass: rgba(11, 12, 16, 0.84);
-      --tooltip-bg: rgba(34, 38, 52, 0.94);
+      --glass: rgba(11, 12, 16, 0.85);
+      --tooltip-bg: rgba(34, 38, 52, 0.95);
       --tooltip-fg: #F5F5F7;
       --seg-bg: rgba(118, 118, 128, 0.24);
       --seg-thumb: #2D3244;
-      --backdrop: rgba(0, 0, 0, 0.68);
+      --backdrop: rgba(0, 0, 0, 0.70);
 
       --text: #F5F5F7;
       --muted: #98989F;
@@ -137,7 +137,7 @@
       line-height: 1.45;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      transition: background-color 0.45s var(--ease), color 0.45s var(--ease);
+      transition: background-color 0.4s var(--ease), color 0.4s var(--ease);
       overflow-x: hidden;
     }
 
@@ -154,7 +154,7 @@
       cursor: pointer;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
-      transition: background-color 0.35s var(--ease), color 0.35s var(--ease), transform 0.25s var(--ease), opacity 0.3s var(--ease);
+      transition: background-color 0.3s var(--ease), color 0.3s var(--ease), transform 0.22s var(--ease), opacity 0.25s var(--ease);
     }
 
     button:active:not(:disabled) {
@@ -184,14 +184,14 @@
     }
 
     .money-kpi {
-      font-size: 25px;
+      font-size: 24px;
       font-weight: 700;
       letter-spacing: -0.025em;
       line-height: 1.16;
       font-variant-numeric: tabular-nums;
     }
     .money-kpi .cents {
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 500;
       color: var(--muted);
     }
@@ -209,16 +209,16 @@
     }
 
     @keyframes viewFadeIn {
-      from { opacity: 0; transform: translateY(10px); }
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     .view-anim {
-      animation: viewFadeIn 0.48s var(--ease) both;
+      animation: viewFadeIn 0.42s var(--ease) both;
     }
 
     /* ==========================================================================
-       3. FROSTED TOPBAR WITH SLIDING CAPSULE & MOBILE iOS TABBAR
+       3. FROSTED TOPBAR WITH SLIDING CAPSULE & SYNC STATUS DOT
        ========================================================================== */
     .topbar {
       position: sticky;
@@ -232,7 +232,7 @@
     }
 
     .topbar-inner {
-      max-width: 1140px;
+      max-width: 1160px;
       margin: 0 auto;
       height: 60px;
       padding: 0 20px;
@@ -257,7 +257,7 @@
       color: #FFFFFF;
       display: grid;
       place-items: center;
-      box-shadow: 0 4px 12px rgba(0, 113, 227, 0.26);
+      box-shadow: 0 4px 12px rgba(0, 113, 227, 0.28);
     }
 
     .brand-name {
@@ -266,7 +266,18 @@
       letter-spacing: -0.022em;
     }
 
-    /* Sliding Capsule Segmented Control */
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--surface);
+      color: var(--muted);
+    }
+
     .seg-nav {
       position: relative;
       display: inline-flex;
@@ -286,7 +297,7 @@
       border-radius: 999px;
       background: var(--seg-thumb);
       box-shadow: var(--shadow-thumb);
-      transition: transform 0.45s var(--ease), width 0.45s var(--ease);
+      transition: transform 0.42s var(--ease), width 0.42s var(--ease);
       pointer-events: none;
       z-index: 0;
     }
@@ -300,16 +311,10 @@
       font-size: 13.5px;
       font-weight: 600;
       color: var(--muted);
-      transition: color 0.35s var(--ease);
+      transition: color 0.3s var(--ease);
     }
-
-    .seg-btn:hover {
-      color: var(--text);
-    }
-
-    .seg-btn.active {
-      color: var(--text);
-    }
+    .seg-btn:hover { color: var(--text); }
+    .seg-btn.active { color: var(--text); }
 
     .topbar-actions {
       display: inline-flex;
@@ -334,6 +339,7 @@
       background: var(--surface-hover);
       color: var(--text);
     }
+
     .kbd-hint {
       font-size: 11px;
       padding: 1px 6px;
@@ -386,10 +392,10 @@
     .btn-icon:hover { background: var(--surface-hover); }
 
     /* ==========================================================================
-       4. CONTAINERS, BENTO CARDS, PROGRESS & EMPTY STATES
+       4. LAYOUT CONTAINERS, BENTO CARDS & GRIDS
        ========================================================================== */
     .container {
-      max-width: 1140px;
+      max-width: 1160px;
       margin: 0 auto;
       padding: 22px 20px 96px;
     }
@@ -400,7 +406,7 @@
       border-radius: 22px;
       box-shadow: var(--shadow-card);
       padding: 22px;
-      transition: background-color 0.45s var(--ease), box-shadow 0.45s var(--ease), border-color 0.45s var(--ease);
+      transition: background-color 0.4s var(--ease), box-shadow 0.4s var(--ease), border-color 0.4s var(--ease);
     }
 
     .card-head {
@@ -426,7 +432,7 @@
     }
 
     .empty-box {
-      padding: 36px 18px;
+      padding: 34px 18px;
       text-align: center;
       display: flex;
       flex-direction: column;
@@ -435,7 +441,6 @@
       color: var(--muted);
     }
 
-    /* Period Header */
     .period-bar {
       display: flex;
       flex-direction: column;
@@ -499,7 +504,6 @@
       flex-shrink: 0;
     }
 
-    /* Hero Card */
     .hero-card {
       padding: 26px;
       margin-bottom: 20px;
@@ -536,10 +540,9 @@
     .progress-seg {
       height: 100%;
       border-radius: 999px;
-      transition: width 0.58s var(--ease);
+      transition: width 0.55s var(--ease);
     }
 
-    /* Responsive Grids */
     .grid-2col {
       display: grid;
       grid-template-columns: 1.44fr 1fr;
@@ -554,13 +557,19 @@
       margin-bottom: 20px;
     }
 
+    .grid-kpi-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
     .grid-cards-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 16px;
     }
 
-    /* Pills & Inline Search */
     .pills {
       display: inline-flex;
       align-items: center;
@@ -617,7 +626,7 @@
     }
 
     /* ==========================================================================
-       5. APPLE WALLET ROWS, REMINDERS CIRCLES & GANTT BARS
+       5. APPLE WALLET ROWS, REMINDERS CIRCLES, CALENDAR & GANTT
        ========================================================================== */
     .sec-label {
       font-size: 11.5px;
@@ -718,7 +727,7 @@
       display: inline-flex;
       align-items: center;
       height: 20px;
-      padding: 0 7px;
+      padding: 0 8px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 600;
@@ -730,7 +739,6 @@
     .b-teal { background: var(--teal-soft); color: var(--teal-text); }
     .b-muted { background: var(--surface); color: var(--muted); }
 
-    /* Compact Calendar */
     .cal-head, .cal-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
@@ -784,10 +792,9 @@
       border-radius: 50%;
     }
 
-    /* Gantt Timeline Grid (12 months) */
     .gantt-row {
       display: grid;
-      grid-template-columns: 170px 1fr;
+      grid-template-columns: 180px 1fr;
       align-items: center;
       gap: 12px;
       padding: 8px 0;
@@ -803,8 +810,8 @@
       border-radius: 5px;
       background: var(--surface);
     }
-    .gantt-cell.paid { background: var(--green); opacity: 0.78; }
-    .gantt-cell.future { background: var(--amber); }
+    .gantt-cell.paid { background: #30D158; }
+    .gantt-cell.future { background: #FF9F0A; }
 
     /* ==========================================================================
        6. STRICT SVG CHART CONTAINERS & FLOATING GLASS TOOLTIP
@@ -821,7 +828,7 @@
     }
     .svg-hit {
       cursor: pointer;
-      transition: opacity 0.25s var(--ease);
+      transition: opacity 0.22s var(--ease);
     }
     .svg-hit:hover {
       opacity: 0.85;
@@ -829,8 +836,8 @@
 
     .donut-wrap {
       position: relative;
-      width: 176px;
-      height: 176px;
+      width: 170px;
+      height: 170px;
       margin: 0 auto;
       flex-shrink: 0;
     }
@@ -857,18 +864,18 @@
       border-radius: 12px;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
       font-size: 12px;
-      line-height: 1.38;
+      line-height: 1.4;
       opacity: 0;
-      transform: translate(-50%, -112%) scale(0.96);
-      transition: opacity 0.18s var(--ease), transform 0.18s var(--ease);
+      transform: translate(-50%, -114%) scale(0.96);
+      transition: opacity 0.16s var(--ease), transform 0.16s var(--ease);
       white-space: nowrap;
     }
     .glass-tooltip.visible {
       opacity: 1;
-      transform: translate(-50%, -112%) scale(1);
+      transform: translate(-50%, -114%) scale(1);
     }
 
-    /* iOS Toggle Switch */
+    /* iOS Switch */
     .ios-switch {
       width: 44px;
       height: 26px;
@@ -876,7 +883,7 @@
       background: var(--surface-hover);
       position: relative;
       flex-shrink: 0;
-      transition: background-color 0.35s var(--ease);
+      transition: background-color 0.3s var(--ease);
     }
     .ios-switch::after {
       content: "";
@@ -888,7 +895,7 @@
       border-radius: 50%;
       background: #FFFFFF;
       box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22);
-      transition: transform 0.35s var(--ease);
+      transition: transform 0.3s var(--ease);
     }
     .ios-switch.on { background: var(--green); }
     .ios-switch.on::after { transform: translateX(18px); }
@@ -910,7 +917,7 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.35s var(--ease), visibility 0.35s var(--ease);
+      transition: opacity 0.32s var(--ease), visibility 0.32s var(--ease);
     }
     .modal-backdrop.open {
       opacity: 1;
@@ -920,7 +927,7 @@
 
     .sheet {
       width: 100%;
-      max-width: 540px;
+      max-width: 560px;
       max-height: 90vh;
       overflow-y: auto;
       background: var(--card);
@@ -930,9 +937,9 @@
       padding: 22px 24px;
       display: flex;
       flex-direction: column;
-      gap: 15px;
+      gap: 14px;
       transform: translateY(14px) scale(0.98);
-      transition: transform 0.4s var(--ease);
+      transition: transform 0.38s var(--ease);
     }
     .modal-backdrop.open .sheet {
       transform: translateY(0) scale(1);
@@ -995,7 +1002,7 @@
     .settings-box {
       background: var(--surface);
       border-radius: 16px;
-      padding: 12px 14px;
+      padding: 13px 15px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -1010,7 +1017,6 @@
       gap: 10px;
     }
 
-    /* Spotlight Palette */
     .spot-sheet {
       max-width: 520px;
       padding: 14px;
@@ -1048,7 +1054,6 @@
     }
     .spot-item:hover { background: var(--surface); }
 
-    /* Simulation Table */
     .sim-table {
       width: 100%;
       border-collapse: collapse;
@@ -1094,6 +1099,10 @@
 
     .mobile-nav { display: none; }
 
+    @media (max-width: 980px) {
+      .grid-kpi-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+
     @media (max-width: 920px) {
       .grid-2col, .grid-kpi-3, .grid-cards-2 {
         grid-template-columns: 1fr;
@@ -1105,7 +1114,7 @@
 
     @media (max-width: 767px) {
       .desktop-nav { display: none; }
-      .kbd-hint, .spot-lbl { display: none; }
+      .kbd-hint, .spot-lbl, .sync-lbl { display: none; }
       .btn-spotlight { width: 36px; padding: 0; justify-content: center; }
       .topbar-inner {
         grid-template-columns: 1fr auto;
@@ -1118,7 +1127,7 @@
       .card, .hero-card { padding: 18px 16px; }
       .money-hero { font-size: 34px; }
       .money-hero .cents { font-size: 20px; }
-      .form-grid { grid-template-columns: 1fr; }
+      .form-grid, .grid-kpi-4 { grid-template-columns: 1fr; }
 
       .mobile-nav {
         position: fixed;
@@ -1170,6 +1179,10 @@
           </svg>
         </div>
         <span class="brand-name">Wydatki</span>
+        <button type="button" class="sync-badge hidden" id="topSyncBadge" title="Status synchronizacji z chmurą GitHub Gist">
+          <span class="dot" id="topSyncDot" style="background:var(--green)"></span>
+          <span class="sync-lbl" id="topSyncText">Sync</span>
+        </button>
       </div>
 
       <nav class="seg-nav desktop-nav" id="desktopSegNav" aria-label="Główne widoki">
@@ -1235,7 +1248,7 @@
   <div class="glass-tooltip num" id="chartTooltip"></div>
 
   <!-- ========================================================================
-       MODAL 1: DODAJ / EDYTUJ WYDATEK (Z KALKULATOREM RAT I PODGLĄDEM NA ŻYWO)
+       MODAL 1: DODAJ / EDYTUJ WYDATEK (Z CENĄ BAZOWĄ I KALKULATOREM ODSETEK)
        ======================================================================== -->
   <div class="modal-backdrop" id="itemModal">
     <div class="sheet" role="dialog" aria-modal="true">
@@ -1246,12 +1259,12 @@
         </button>
       </div>
 
-      <form id="itemForm" style="display:flex;flex-direction:column;gap:14px" novalidate>
+      <form id="itemForm" style="display:flex;flex-direction:column;gap:13px" novalidate>
         <div class="seg-row" id="typeSegRow">
-          <button type="button" class="seg-opt active" data-ftype="subscription">Subskrypcja</button>
-          <button type="button" class="seg-opt" data-ftype="installment">Rata</button>
+          <button type="button" class="seg-opt active" data-ftype="sub">Subskrypcja</button>
+          <button type="button" class="seg-opt" data-ftype="rat">Rata</button>
           <button type="button" class="seg-opt" data-ftype="yearly">Roczna</button>
-          <button type="button" class="seg-opt" data-ftype="onetime">Jednorazowy</button>
+          <button type="button" class="seg-opt" data-ftype="once">Jednorazowy</button>
         </div>
 
         <div id="itemErrBox" style="display:none;background:var(--red-soft);color:var(--red-text);padding:9px 12px;border-radius:10px;font-size:12.5px;font-weight:600"></div>
@@ -1259,14 +1272,14 @@
         <div class="form-grid">
           <div class="field full">
             <label class="field-lbl" for="fName">Nazwa pozycji</label>
-            <input class="inp" id="fName" type="text" placeholder="np. Spotify, Czynsz, Raty MacBook Pro" required />
+            <input class="inp" id="fName" type="text" placeholder="np. Spotify, Czynsz, Rata MacBook Pro" required />
           </div>
 
           <div class="field full" id="wrapInstMode" style="display:none">
-            <label class="field-lbl">Sposób podania kwoty raty</label>
+            <label class="field-lbl">Sposób wpisania kwoty raty</label>
             <div class="seg-row" id="instAmountModeRow">
               <button type="button" class="seg-opt active" data-imode="single">Kwota 1 raty</button>
-              <button type="button" class="seg-opt" data-imode="total">Całkowita kwota zakupu</button>
+              <button type="button" class="seg-opt" data-imode="total">Suma wszystkich rat</button>
             </div>
           </div>
 
@@ -1276,12 +1289,12 @@
           </div>
 
           <div class="field">
-            <label class="field-lbl" for="fDay">Dzień płatności (1–31)</label>
+            <label class="field-lbl" for="fDay">Dzień płatności (1-31)</label>
             <input class="inp num" id="fDay" type="number" min="1" max="31" value="10" required />
           </div>
 
           <div class="field">
-            <label class="field-lbl" for="fStart" id="lblStart">Miesiąc startu</label>
+            <label class="field-lbl" for="fStart">Miesiąc startu</label>
             <input class="inp num" id="fStart" type="month" required />
           </div>
 
@@ -1296,12 +1309,17 @@
           </div>
 
           <div class="field" id="wrapInstBefore" style="display:none">
-            <label class="field-lbl" for="fInstBefore">Spłacono już przed startem</label>
+            <label class="field-lbl" for="fInstBefore">Spłacono przed miesiącem startu</label>
             <input class="inp num" id="fInstBefore" type="number" min="0" max="359" value="0" />
           </div>
 
+          <div class="field full" id="wrapBasePrice" style="display:none">
+            <label class="field-lbl" for="fBasePrice">Cena sprzętu / kwota pożyczki (opcjonalnie, do wyliczenia odsetek)</label>
+            <input class="inp num" id="fBasePrice" type="number" step="0.01" min="0" placeholder="np. 3000.00 (zostaw puste jeśli nie chcesz liczyć odsetek)" />
+          </div>
+
           <div class="field full" id="wrapEndMonth">
-            <label class="field-lbl" for="fEnd">Ostatni aktywny miesiąc (opcjonalnie — chroni historię)</label>
+            <label class="field-lbl" for="fEnd">Ostatni aktywny miesiąc (opcjonalnie · chroni historię)</label>
             <div style="display:flex;gap:8px">
               <input class="inp num" id="fEnd" type="month" style="flex:1" />
               <button type="button" class="btn-soft" id="btnEndHere" title="Zakończ na przeglądanym miesiącu">Zakończ tutaj</button>
@@ -1319,7 +1337,8 @@
           </div>
         </div>
 
-        <div class="settings-box num" id="liveFormPreview" style="font-size:12.5px;color:var(--muted)">
+        <!-- LIVE SUMMARY & INTEREST CALCULATOR CARD -->
+        <div class="settings-box num" id="liveFormPreview" style="font-size:12.5px;color:var(--muted);line-height:1.55">
           Wpisz kwotę, aby zobaczyć podgląd harmonogramu na żywo.
         </div>
 
@@ -1337,97 +1356,124 @@
   </div>
 
   <!-- ========================================================================
-       MODAL 2: USTAWIENIA, EKOSYSTEM APPLE (.ICS / .CSV) & GIST AES-256
+       MODAL 2: USTAWIENIA, AKTUALIZACJA 1-KLIK, SCHOWEK & GIST AES-256
        ======================================================================== -->
   <div class="modal-backdrop" id="settingsModal">
     <div class="sheet" role="dialog" aria-modal="true">
       <div class="sheet-head">
-        <h2 style="font-size:18px;font-weight:700">Ustawienia i Dane</h2>
+        <h2 style="font-size:18px;font-weight:700">Ustawienia i Synchronizacja</h2>
         <button type="button" class="btn-icon" id="btnCloseSettings" aria-label="Zamknij">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
 
-      <!-- OPCJONALNA 4. ZAKŁADKA SALDO (NA SAMEJ GÓRZE) -->
+      <!-- OPCJONALNA 4. ZAKŁADKA SALDO -->
       <div class="featured-saldo-box">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
           <div>
             <div style="font-size:15px;font-weight:700">Pokazuj zakładkę Saldo</div>
-            <div style="font-size:12px;color:var(--muted)">Stan konta, poprawiony Runway i 12-miesięczna projekcja gotówki</div>
+            <div style="font-size:12px;color:var(--muted)">Stan konta, Runway i 12-miesięczna projekcja gotówki</div>
           </div>
           <button type="button" class="ios-switch" id="swShowSaldoTab" aria-label="Pokazuj zakładkę Saldo"></button>
         </div>
         <div id="saldoQuickJumpRow" style="display:none;justify-content:flex-end">
-          <button type="button" class="btn-primary" id="btnJumpSaldo" style="height:32px;font-size:12.5px">Otwórz Saldo →</button>
+          <button type="button" class="btn-primary" id="btnJumpSaldo" style="height:32px;font-size:12.5px">Otwórz Saldo</button>
         </div>
       </div>
 
-      <!-- MOTYW -->
+      <!-- AKTUALIZACJA APLIKACJI 1 PRZYCISKIEM (BEZ UTRATY DANYCH) -->
+      <div class="settings-box">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+          <div>
+            <div style="font-size:13.5px;font-weight:700">Aktualizacja aplikacji (Dock / iPhone PWA)</div>
+            <div style="font-size:11.5px;color:var(--muted)">Pobiera najnowszy plik z GitHub Pages z zachowaniem Twoich zapisów</div>
+          </div>
+          <button type="button" class="btn-primary" id="btnForceUpdateApp" style="height:32px;font-size:12.5px">Odśwież do najnowszej wersji (zachowaj dane)</button>
+        </div>
+      </div>
+
+      <!-- WYGLĄD -->
       <div>
         <div class="field-lbl" style="margin-bottom:6px">Wygląd aplikacji</div>
         <div class="seg-row" id="themeSegRow">
-          <button type="button" class="seg-opt" data-theme-opt="light">Studio Light (Jasny)</button>
           <button type="button" class="seg-opt" data-theme-opt="dark">Midnight Dark (Ciemny)</button>
+          <button type="button" class="seg-opt" data-theme-opt="light">Studio Light (Jasny)</button>
         </div>
       </div>
 
-      <!-- EKOSYSTEM APPLE: KALENDARZ .ICS & APPLE NUMBERS .CSV -->
+      <!-- SZYFROWANA CHMURA GITHUB GIST (AES-GCM 256-BIT) + PAROWANIE 1-KLIK -->
       <div class="settings-box">
-        <div style="font-size:13.5px;font-weight:600">Ekosystem Apple (Kalendarz & Numbers)</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <div style="font-size:13.5px;font-weight:700">Synchronizacja Mac - iPhone (GitHub Gist AES-256)</div>
+          <span class="badge b-muted num" id="syncStatusPill">Niepołączono</span>
+        </div>
+        <div style="font-size:11.5px;color:var(--muted)">
+          Wskazówka na iPhone'a: wklej klucz parowania dopiero wewnątrz aplikacji otwartej z ikony na Ekranie początkowym (nie w zwykłej karcie Safari).
+        </div>
+
+        <input class="inp" id="inpGistToken" type="password" placeholder="GitHub Token (classic, uprawnienie: gist)" style="background:var(--card)" />
+        <div class="form-grid">
+          <input class="inp" id="inpGistPass" type="password" placeholder="Hasło szyfrujące AES-256" style="background:var(--card)" />
+          <input class="inp num" id="inpGistId" type="text" placeholder="Gist ID (puste = utwórz nowy)" style="background:var(--card)" />
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0">
+          <span style="font-size:12.5px;font-weight:600">Zapamiętaj hasło i synchronizuj automatycznie w tle</span>
+          <button type="button" class="ios-switch on" id="swAutoSync" aria-label="Auto-synchronizacja"></button>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn-primary" id="btnGistPush" style="height:32px;font-size:12.5px">Wyślij do chmury</button>
+          <button type="button" class="btn-soft" id="btnGistPull" style="background:var(--card);height:32px">Pobierz z chmury</button>
+          <button type="button" class="btn-soft" id="btnCopyPairKey" style="background:var(--card);height:32px">Kopiuj klucz parowania na iPhone'a</button>
+        </div>
+
+        <div id="pairKeyOutputWrap" style="display:none;flex-direction:column;gap:5px">
+          <label class="field-lbl">Skopiowany klucz parowania (możesz też zaznaczyć i skopiować ręcznie ⌘C):</label>
+          <textarea class="inp num" id="outPairKeyText" rows="2" readonly style="height:56px;padding:8px;background:var(--card);font-size:11.5px"></textarea>
+        </div>
+
+        <div style="padding-top:8px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px">
+          <label class="field-lbl" for="inpPairKey">Szybkie parowanie nowego urządzenia (wklej klucz PAIR1:...):</label>
+          <div style="display:flex;gap:8px">
+            <input class="inp num" id="inpPairKey" type="text" placeholder="Wklej tutaj klucz PAIR1:..." style="background:var(--card);flex:1;height:36px" />
+            <button type="button" class="btn-primary" id="btnApplyPairKey" style="height:36px;font-size:12.5px">Połącz i pobierz</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- NIEZAWODNY SCHOWEK UNIWERSALNY APPLE (SYNCHRONICZNY + WIDOCZNE POLA) -->
+      <div class="settings-box">
+        <div style="font-size:13.5px;font-weight:700">Schowek Uniwersalny Apple (Kopiuj / Wklej stan)</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn-soft" id="btnCopyClipboard" style="background:var(--card)">Kopiuj kod stanu</button>
+        </div>
+        <div id="copyStateOutputWrap" style="display:none;flex-direction:column;gap:4px">
+          <label class="field-lbl">Wygenerowany kod stanu (gotowy w schowku lub do ręcznego ⌘C):</label>
+          <textarea class="inp num" id="outStateCode" rows="2" readonly style="height:58px;padding:8px;background:var(--card);font-size:11.5px"></textarea>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;padding-top:4px">
+          <label class="field-lbl" for="inpPasteCode">Wklej kod stanu (⌘V / Wklej):</label>
+          <textarea class="inp num" id="inpPasteCode" rows="2" placeholder="Wklej tutaj kod WYDATKI1:..." style="height:58px;padding:8px;background:var(--card);font-size:12px"></textarea>
+          <button type="button" class="btn-primary" id="btnApplyPaste" style="align-self:flex-end;height:32px;font-size:12.5px">Wczytaj dane z kodu</button>
+        </div>
+      </div>
+
+      <!-- EKOSYSTEM APPLE (.ICS / .CSV / .JSON) -->
+      <div class="settings-box">
+        <div style="font-size:13.5px;font-weight:700">Eksport i kopie zapasowe</div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <button type="button" class="btn-soft" id="btnExportJson" style="background:var(--card)">Pobierz kopię JSON</button>
+          <button type="button" class="btn-soft" id="btnImportJson" style="background:var(--card)">Wczytaj kopię JSON</button>
           <button type="button" class="btn-soft" id="btnExportIcs" style="background:var(--card)">Kalendarz Apple (.ics)</button>
           <button type="button" class="btn-soft" id="btnExportCsv" style="background:var(--card)">Apple Numbers (.csv)</button>
         </div>
-        <div style="font-size:11.5px;color:var(--muted)">Plik .ics dodaje ręczne płatności wybranego miesiąca z alarmem dzień wcześniej o 09:00.</div>
-      </div>
-
-      <!-- SCHOWEK UNIWERSALNY APPLE MAC <-> IPHONE -->
-      <div class="settings-box">
-        <div style="font-size:13.5px;font-weight:600">Schowek Uniwersalny Apple (Mac ↔ iPhone)</div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button type="button" class="btn-soft" id="btnCopyClipboard" style="background:var(--card)">Kopiuj stan do schowka</button>
-          <button type="button" class="btn-soft" id="btnTogglePaste" style="background:var(--card)">Wklej stan</button>
-        </div>
-        <div id="pasteBoxWrap" style="display:none;flex-direction:column;gap:8px">
-          <textarea class="inp num" id="inpPasteCode" rows="2" placeholder="Wklej kod WYDATKI:..." style="height:64px;padding:8px;background:var(--card)"></textarea>
-          <button type="button" class="btn-primary" id="btnApplyPaste" style="align-self:flex-end;height:32px">Wczytaj ze schowka</button>
-        </div>
-      </div>
-
-      <!-- PLIKI JSON -->
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-        <button type="button" class="btn-soft" id="btnExportJson">Pobierz kopię JSON</button>
-        <button type="button" class="btn-soft" id="btnImportJson">Wczytaj kopię JSON</button>
       </div>
       <input type="file" id="fileJsonInput" accept=".json,application/json" style="display:none" />
 
-      <!-- SZYFROWANA CHMURA GITHUB GIST AES-GCM 256-BIT + KLUCZ PAROWANIA -->
-      <details class="settings-box">
-        <summary style="cursor:pointer;font-size:13.5px;font-weight:600">Chmura GitHub Gist (Szyfrowanie AES-GCM 256-bit)</summary>
-        <div style="margin-top:10px;display:flex;flex-direction:column;gap:10px">
-          <div style="font-size:11.5px;color:var(--muted)">Obowiązkowe szyfrowanie Web Crypto (PBKDF2 100 000 iteracji) w przeglądarce przed wysłaniem do Gist.</div>
-          <input class="inp" id="inpGistToken" type="password" placeholder="GitHub Token (scope: gist)" style="background:var(--card)" />
-          <div class="form-grid">
-            <input class="inp" id="inpGistPass" type="password" placeholder="Hasło szyfrujące (wymagane)" style="background:var(--card)" />
-            <input class="inp num" id="inpGistId" type="text" placeholder="Gist ID (puste = utwórz)" style="background:var(--card)" />
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button type="button" class="btn-primary" id="btnGistPush" style="height:32px;font-size:12.5px">Zapisz w Gist</button>
-            <button type="button" class="btn-soft" id="btnGistPull" style="background:var(--card);height:32px">Pobierz z Gist</button>
-            <button type="button" class="btn-soft" id="btnCopyPairKey" style="background:var(--card);height:32px">Kopiuj klucz parowania</button>
-            <button type="button" class="btn-soft" id="btnPastePairKey" style="background:var(--card);height:32px">Wklej klucz</button>
-          </div>
-          <div id="pairKeyPasteWrap" style="display:none;gap:8px">
-            <input class="inp num" id="inpPairKey" type="text" placeholder="Wklej klucz PAIR:..." style="background:var(--card);flex:1" />
-            <button type="button" class="btn-primary" id="btnApplyPairKey" style="height:40px">Połącz</button>
-          </div>
-        </div>
-      </details>
-
-      <!-- WYCZYŚĆ DANE DEMO / PRZYWRÓĆ DEMO -->
       <div style="display:flex;gap:8px;padding-top:6px;border-top:1px solid var(--line)">
         <button type="button" class="btn-soft" id="btnRestoreDemo" style="flex:1">Przywróć demo</button>
-        <button type="button" class="btn-soft" id="btnClearData" style="flex:1.4;background:var(--red-soft);color:var(--red-text)">Wyczyść dane przykładowe</button>
+        <button type="button" class="btn-soft" id="btnClearData" style="flex:1.4;background:var(--red-soft);color:var(--red-text)">Wyczyść wszystkie pozycje</button>
       </div>
     </div>
   </div>
@@ -1470,7 +1516,7 @@
           <circle cx="11" cy="11" r="7.5"></circle>
           <line x1="20.5" y1="20.5" x2="16.5" y2="16.5"></line>
         </svg>
-        <input type="text" id="spotSearchInput" placeholder="Szukaj wydatku, raty lub akcji (np. Saldo, Motyw, Dodaj)..." autocomplete="off" />
+        <input type="text" id="spotSearchInput" placeholder="Szukaj wydatku, raty lub akcji (np. Saldo, Motyw, Sync)..." autocomplete="off" />
       </div>
       <div class="spot-list" id="spotResultsList"></div>
     </div>
@@ -1484,7 +1530,7 @@
       "use strict";
 
       /* ======================================================================
-         1. EXPLICITLY SIZED VECTOR ICONS & CATEGORIES (WIDTH & HEIGHT ON ALL!)
+         1. EXPLICITLY SIZED VECTOR ICONS & CATEGORIES
          ====================================================================== */
       const SVG = {
         chevL: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>`,
@@ -1504,26 +1550,28 @@
       };
 
       const CATEGORIES = [
+        { id: "Sprzęt i raty", legacy: ["Sprzęt i Raty", "Sprzet i raty"], icon: "tech", cls: "sq-amber", hex: "#FF9F0A" },
         { id: "Dom i rachunki", legacy: ["Dom", "Internet i Tel"], icon: "home", cls: "sq-blue", hex: "#0071E3" },
         { id: "Subskrypcje i chmura", legacy: ["Subskrypcje"], icon: "sub", cls: "sq-indigo", hex: "#5856D6" },
-        { id: "Sprzęt i raty", legacy: ["Sprzęt i Raty"], icon: "tech", cls: "sq-amber", hex: "#FF9F0A" },
         { id: "Zdrowie i sport", legacy: ["Zdrowie i Sport"], icon: "sport", cls: "sq-pink", hex: "#FF2D55" },
         { id: "Transport", legacy: ["Auto i Inne"], icon: "car", cls: "sq-teal", hex: "#30B0C7" },
-        { id: "Inne", legacy: [], icon: "other", cls: "sq-green", hex: "#28CD41" }
+        { id: "Inne", legacy: ["Kredyt", "Pożyczka"], icon: "other", cls: "sq-green", hex: "#30D158" }
       ];
 
-      function resolveCategory(rawCat) {
+      function resolveCategory(rawCat, fallbackType = "sub") {
         const found = CATEGORIES.find((c) => c.id === rawCat || c.legacy.includes(rawCat));
-        return found || CATEGORIES[0];
+        if (found) return found;
+        return fallbackType === "rat" ? CATEGORIES[0] : CATEGORIES[1];
       }
 
       /* ======================================================================
-         2. POLISH DATES & APPLE WALLET CURRENCY FORMATTING
+         2. DATES, CURRENCY & UTF-8 SYNCHRONOUS BASE64 CODEC
          ====================================================================== */
-      const STORAGE_KEY = "wydatki_apple_hig_v4";
-      const LEGACY_KEYS = ["wydatki_apple_clean_v3", "wydatki_apple_flagship_v2"];
-      const THEME_KEY = "wydatki_theme_v4";
-      const GIST_KEY = "wydatki_gist_v4";
+      const MASTER_KEY = "wydatki_hig_master_v6";
+      const SYNC_CFG_KEY = "wydatki_sync_cfg_v6";
+      const THEME_KEY = "wydatki_theme_v6";
+      const IDB_NAME = "WydatkiVaultDB";
+      const IDB_STORE = "kv";
 
       const MONTHS_NOM = ["Styczeń", "Luty", "Marzec", "Kwiecień", "Maj", "Czerwiec", "Lipiec", "Sierpień", "Wrzesień", "Październik", "Listopad", "Grudzień"];
       const MONTHS_GEN = ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września", "października", "listopada", "grudnia"];
@@ -1551,22 +1599,58 @@
       };
       const idxToYM = (idx) => toYM(Math.floor(idx / 12), ((idx % 12) + 12) % 12);
       const addMonths = (ym, delta) => idxToYM(ymToIdx(ym) + delta);
+      const diffMonths = (startYM, y, m) => (y * 12 + m) - ymToIdx(startYM);
       const daysInMonth = (y, m) => new Date(y, m + 1, 0).getDate();
-      const clampDay = (d, y, m) => Math.min(Math.max(1, Number(d) || 1), daysInMonth(y, m));
+      const safeDay = (y, m, d) => Math.min(Math.max(1, Number(d) || 1), daysInMonth(y, m));
       const uid = () => "id_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6);
       const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+      function encodeUtf8Base64(str) {
+        const bytes = new TextEncoder().encode(str);
+        let bin = "";
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin);
+      }
+
+      function decodeUtf8Base64(b64) {
+        const bin = atob(b64.trim());
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new TextDecoder().decode(bytes);
+      }
+
+      function copyTextSync(text) {
+        let ok = false;
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-9999px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        try {
+          ok = document.execCommand("copy");
+        } catch (_) {}
+        ta.remove();
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          try { navigator.clipboard.writeText(text).catch(() => {}); } catch (_) {}
+        }
+        return ok;
+      }
 
       function splitPLN(val) {
         const n = Number.isFinite(Number(val)) ? round2(val) : 0;
         const [iPart, dPart] = Math.abs(n).toFixed(2).split(".");
         return { sign: n < 0 ? "-" : "", int: iPart.replace(/\B(?=(\d{3})+(?!\d))/g, " "), dec: dPart };
       }
-
       const fmtPLN = (val) => {
         const p = splitPLN(val);
         return `${p.sign}${p.int},${p.dec} zł`;
       };
-
       const fmtShort = (val) => {
         const n = Number.isFinite(Number(val)) ? round2(val) : 0;
         if (Math.abs(n - Math.round(n)) < 0.01) {
@@ -1574,30 +1658,69 @@
         }
         return fmtPLN(n);
       };
-
       const fmtRich = (val, cls = "money-row") => {
         const p = splitPLN(val);
         return `<span class="${cls}">${p.sign}${p.int}<span class="cents">,${p.dec} zł</span></span>`;
       };
-
       const fmtMonthYear = (ym) => {
         const p = parseYM(ym);
         return `${MONTHS_NOM[p.monthIdx]} ${p.year}`;
       };
 
       /* ======================================================================
-         3. DEMO DATA & LOCAL STORAGE MIGRATION
+         3. INDEXEDDB MIRROR + UNIVERSAL LOCALSTORAGE MIGRATION ENGINE
          ====================================================================== */
+      function openVaultDB() {
+        return new Promise((resolve, reject) => {
+          if (!window.indexedDB) return reject(new Error("No IDB"));
+          const req = indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function idbSet(key, val) {
+        try {
+          const db = await openVaultDB();
+          await new Promise((res, rej) => {
+            const tx = db.transaction(IDB_STORE, "readwrite");
+            tx.objectStore(IDB_STORE).put(val, key);
+            tx.oncomplete = () => res();
+            tx.onerror = () => rej(tx.error);
+          });
+        } catch (_) {}
+      }
+
+      async function idbGet(key) {
+        try {
+          const db = await openVaultDB();
+          return await new Promise((res, rej) => {
+            const tx = db.transaction(IDB_STORE, "readonly");
+            const r = tx.objectStore(IDB_STORE).get(key);
+            r.onsuccess = () => res(r.result);
+            r.onerror = () => rej(r.error);
+          });
+        } catch (_) {
+          return undefined;
+        }
+      }
+
+      const DEMO_IDS = new Set(["d_czynsz", "d_spotify", "d_icloud", "d_fiber", "d_gym", "d_mac", "d_cam", "d_domena", "d_auto", "1", "2", "3", "4", "5"]);
+
       function buildDemoData() {
-        const startSubs = addMonths(TODAY_YM, -5);
-        const startMac = addMonths(TODAY_YM, -3);
-        const startCam = addMonths(TODAY_YM, -1);
-        const overdueDay = Math.max(1, TODAY_D - 3);
-        const futureDay = Math.min(28, TODAY_D + 4);
+        const startSubs = addMonths(TODAY_YM, -4);
+        const startMac = addMonths(TODAY_YM, -2);
+        const startLoan = addMonths(TODAY_YM, -1);
         const paidMap = {};
         paidMap[`d_czynsz_${TODAY_YM}`] = true;
 
         return {
+          isDemo: true,
+          updatedAt: 1000,
           showBalance: false,
           balance: 6850.00,
           monthlyIncome: 0,
@@ -1607,191 +1730,349 @@
           ],
           paidMap,
           items: [
-            { id: "d_czynsz", name: "Czynsz i media", type: "subscription", category: "Dom i rachunki", amount: 1350.00, day: 5, startMonth: startSubs, endMonth: "", totalInstallments: 0, paidBefore: 0, autoPay: false, active: true },
-            { id: "d_spotify", name: "Spotify Duo", type: "subscription", category: "Subskrypcje i chmura", amount: 32.99, day: 8, startMonth: startSubs, endMonth: "", totalInstallments: 0, paidBefore: 0, autoPay: true, active: true },
-            { id: "d_icloud", name: "iCloud+ 2 TB", type: "subscription", category: "Subskrypcje i chmura", amount: 49.99, day: 14, startMonth: startSubs, endMonth: "", totalInstallments: 0, paidBefore: 0, autoPay: true, active: true },
-            { id: "d_fiber", name: "Światłowód + komórka", type: "subscription", category: "Dom i rachunki", amount: 89.00, day: overdueDay, startMonth: startSubs, endMonth: "", totalInstallments: 0, paidBefore: 0, autoPay: false, active: true },
-            { id: "d_gym", name: "Karnet siłownia", type: "subscription", category: "Zdrowie i sport", amount: 139.00, day: futureDay, startMonth: startSubs, endMonth: "", totalInstallments: 0, paidBefore: 0, autoPay: false, active: true },
-            { id: "d_mac", name: "Raty MacBook Pro", type: "installment", category: "Sprzęt i raty", amount: 289.00, day: Math.max(1, TODAY_D - 5), startMonth: startMac, endMonth: "", totalInstallments: 10, paidBefore: 0, autoPay: true, active: true },
-            { id: "d_cam", name: "Raty obiektyw Sony", type: "installment", category: "Sprzęt i raty", amount: 185.00, day: Math.min(28, TODAY_D + 3), startMonth: startCam, endMonth: "", totalInstallments: 6, paidBefore: 0, autoPay: true, active: true },
-            { id: "d_domena", name: "Domena i serwer", type: "yearly", category: "Subskrypcje i chmura", amount: 240.00, day: 18, startMonth: `${TODAY_Y + 1}-01`, endMonth: "", totalInstallments: 0, paidBefore: 0, autoPay: false, active: true },
-            { id: "d_auto", name: "Serwis zimowy auta", type: "onetime", category: "Transport", amount: 250.00, day: 27, startMonth: TODAY_YM, endMonth: "", totalInstallments: 0, paidBefore: 0, autoPay: false, active: true }
+            { id: "d_czynsz", name: "Czynsz i media", type: "sub", category: "Dom i rachunki", amount: 1350.00, day: 5, start: startSubs, end: "", totalInst: 0, paidBefore: 0, basePrice: 0, autoPay: false, paused: false },
+            { id: "d_spotify", name: "Spotify Duo", type: "sub", category: "Subskrypcje i chmura", amount: 32.99, day: 8, start: startSubs, end: "", totalInst: 0, paidBefore: 0, basePrice: 0, autoPay: true, paused: false },
+            { id: "d_fiber", name: "Światłowód + komórka", type: "sub", category: "Dom i rachunki", amount: 89.00, day: Math.min(28, TODAY_D + 3), start: startSubs, end: "", totalInst: 0, paidBefore: 0, basePrice: 0, autoPay: false, paused: false },
+            { id: "d_mac", name: "Raty MacBook Pro", type: "rat", category: "Sprzęt i raty", amount: 289.00, day: Math.max(1, TODAY_D - 5), start: startMac, end: "", totalInst: 10, paidBefore: 0, basePrice: 2890.00, autoPay: true, paused: false },
+            { id: "d_loan", name: "Pożyczka na sprzęt", type: "rat", category: "Inne", amount: 96.54, day: Math.max(1, TODAY_D - 3), start: startLoan, end: "", totalInst: 35, paidBefore: 0, basePrice: 3000.00, autoPay: true, paused: false },
+            { id: "d_domena", name: "Domena i serwer", type: "yearly", category: "Subskrypcje i chmura", amount: 240.00, day: 18, start: `${TODAY_Y + 1}-01`, end: "", totalInst: 0, paidBefore: 0, basePrice: 0, autoPay: false, paused: false }
           ]
         };
       }
 
-      const state = {
-        theme: "light", // Default Apple Studio Light
-        view: "oplaty",
-        year: TODAY_Y,
-        monthIdx: TODAY_M,
-        oplatyFilter: "all", // 'all' | 'manual' | 'auto'
-        oplatyQuery: "",
-        selectedDay: null,
-
-        horizonMode: "6m",   // '3m' | '6m' | '9m' | '12m' | 'year'
-        horizonOffset: 0,    // 0 = current month, 1 = next month
-        analizaYear: TODAY_Y,
-
-        editingId: null,
-        formType: "subscription",
-        instAmountMode: "single", // 'single' | 'total'
-        formAuto: false,
-        gist: { token: "", pass: "", gistId: "" },
-        data: buildDemoData()
-      };
-
       function normalizeItem(raw) {
-        const validTypes = ["subscription", "installment", "yearly", "onetime"];
-        const type = validTypes.includes(raw.type) ? raw.type : "subscription";
-        const totalInst = type === "installment" ? Math.max(1, parseInt(raw.totalInstallments, 10) || 1) : 0;
-        const paidBefore = type === "installment" ? Math.max(0, Math.min(totalInst - 1, parseInt(raw.paidBefore, 10) || 0)) : 0;
+        if (!raw || typeof raw !== "object") return null;
+        let rawT = String(raw.type || "sub").toLowerCase();
+        let type = "sub";
+        if (["rat", "installment", "rata", "loan"].includes(rawT)) type = "rat";
+        else if (["yearly", "annual", "roczna"].includes(rawT)) type = "yearly";
+        else if (["once", "onetime", "oneoff", "jednorazowy"].includes(rawT)) type = "once";
+
+        const totalInst = type === "rat"
+          ? Math.max(1, parseInt(raw.totalInst ?? raw.totalInstallments ?? raw.installments ?? 1, 10) || 1)
+          : 0;
+        const paidBefore = type === "rat"
+          ? Math.max(0, Math.min(totalInst - 1, parseInt(raw.paidBefore ?? raw.alreadyPaid ?? 0, 10) || 0))
+          : 0;
+        const startRaw = String(raw.start ?? raw.startMonth ?? TODAY_YM);
+        const endRaw = String(raw.end ?? raw.endMonth ?? "");
+        const paused = raw.paused !== undefined ? Boolean(raw.paused) : (raw.active === false);
+        const basePrice = type === "rat" ? round2(Math.max(0, Number(raw.basePrice ?? raw.principal ?? 0) || 0)) : 0;
+
         return {
           id: String(raw.id || uid()),
-          name: String(raw.name || "Wydatek"),
+          name: String(raw.name ?? raw.title ?? "Wydatek").trim() || "Wydatek",
           type,
-          category: resolveCategory(raw.category).id,
+          category: resolveCategory(raw.category, type).id,
           amount: round2(Math.max(0.01, Number(raw.amount) || 0)),
-          day: Math.min(31, Math.max(1, parseInt(raw.day, 10) || 10)),
-          startMonth: /^\d{4}-\d{2}$/.test(raw.startMonth) ? raw.startMonth : TODAY_YM,
-          endMonth: /^\d{4}-\d{2}$/.test(raw.endMonth) ? raw.endMonth : "",
-          totalInstallments: totalInst,
+          day: Math.min(31, Math.max(1, parseInt(raw.day ?? raw.dueDay ?? 10, 10) || 10)),
+          start: /^\d{4}-\d{2}$/.test(startRaw) ? startRaw : TODAY_YM,
+          end: /^\d{4}-\d{2}$/.test(endRaw) ? endRaw : "",
+          totalInst,
           paidBefore,
-          autoPay: type === "installment" ? true : Boolean(raw.autoPay),
-          active: raw.active !== false
+          basePrice,
+          autoPay: type === "rat" ? true : Boolean(raw.autoPay),
+          paused
         };
       }
 
+      function normalizeVaultObject(p) {
+        if (!p || typeof p !== "object") return null;
+        const rawArr = Array.isArray(p.items) ? p.items : (Array.isArray(p.expenses) ? p.expenses : null);
+        if (!rawArr) return null;
+
+        const items = rawArr.map(normalizeItem).filter(Boolean);
+        const balance = round2(Number(p.balance ?? p.accountBalance ?? 0) || 0);
+        const showBalance = Boolean(p.showBalance ?? (balance !== 0));
+        const hasNonDemoItems = items.some((it) => !DEMO_IDS.has(it.id));
+        const isExplicitUser = p.isDemo === false || hasNonDemoItems || (balance !== 0 && balance !== 6850);
+
+        return {
+          isDemo: !isExplicitUser,
+          updatedAt: Number(p.updatedAt) || (isExplicitUser ? Date.now() : 1000),
+          showBalance,
+          balance,
+          monthlyIncome: round2(Math.max(0, Number(p.monthlyIncome) || 0)),
+          hideBalance: Boolean(p.hideBalance),
+          balanceHistory: Array.isArray(p.balanceHistory) ? p.balanceHistory.slice(0, 30) : [],
+          paidMap: p.paidMap && typeof p.paidMap === "object" ? p.paidMap : {},
+          items
+        };
+      }
+
+      /* Backwards-compatible legacy format serializer so older keys stay intact too */
+      function toCompatibleStoragePayload(data) {
+        return {
+          ...data,
+          items: data.items.map((it) => ({
+            ...it,
+            type: it.type === "rat" ? "installment" : it.type === "sub" ? "subscription" : it.type === "once" ? "onetime" : "yearly",
+            startMonth: it.start,
+            endMonth: it.end,
+            totalInstallments: it.totalInst,
+            active: !it.paused
+          }))
+        };
+      }
+
+      const state = {
+        theme: "dark",
+        detectedLegacyKey: null,
+        view: "oplaty",
+        year: TODAY_Y,
+        monthIdx: TODAY_M,
+        oplatyFilter: "all",
+        oplatyQuery: "",
+        selectedDay: null,
+
+        horizonMode: "6m",       // '3m' | '6m' | '9m' | '12m' | 'year'
+        horizonStartMode: "rem", // 'rem' (Od dziś - tylko pozostałe) | 'full' (Pełne od bieżącego) | 'next' (Od kolejnego)
+        analizaYear: TODAY_Y,
+
+        editingId: null,
+        formType: "sub",
+        instAmountMode: "single",
+        formAuto: false,
+
+        sync: { token: "", pass: "", gistId: "", autoSync: true },
+        syncState: "idle", // 'idle' | 'syncing' | 'ok' | 'err'
+        data: buildDemoData()
+      };
+
+      let autoPushTimer = null;
+
       function applyTheme(t) {
-        state.theme = t === "dark" ? "dark" : "light";
+        state.theme = t === "light" ? "light" : "dark";
         document.documentElement.setAttribute("data-theme", state.theme);
         const meta = document.getElementById("metaThemeColor");
         if (meta) meta.setAttribute("content", state.theme === "dark" ? "#0B0C10" : "#F5F5F7");
-        localStorage.setItem(THEME_KEY, state.theme);
+        try { localStorage.setItem(THEME_KEY, state.theme); } catch (_) {}
       }
 
-      function loadAll() {
-        const savedTheme = localStorage.getItem(THEME_KEY) || "light";
-        applyTheme(savedTheme);
-
+      function scanAndMigrateLocalStorage() {
+        // 1. Theme detection across all versions
+        let foundTheme = null;
         try {
-          const g = JSON.parse(localStorage.getItem(GIST_KEY) || "{}");
-          state.gist.token = String(g.token || "");
-          state.gist.pass = String(g.pass || "");
-          state.gist.gistId = String(g.gistId || "");
+          foundTheme = localStorage.getItem(THEME_KEY)
+            || localStorage.getItem("wydatki_theme_v4")
+            || localStorage.getItem("wydatki_theme_v3");
         } catch (_) {}
 
+        // 2. Sync config detection across versions
         try {
-          let raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) {
-            for (const k of LEGACY_KEYS) {
-              raw = localStorage.getItem(k);
-              if (raw) break;
-            }
-          }
-          if (raw) {
-            const p = JSON.parse(raw);
-            if (p && Array.isArray(p.items)) {
-              state.data = {
-                showBalance: Boolean(p.showBalance),
-                balance: round2(p.balance || 0),
-                monthlyIncome: round2(Math.max(0, Number(p.monthlyIncome) || 0)),
-                hideBalance: Boolean(p.hideBalance),
-                balanceHistory: Array.isArray(p.balanceHistory) ? p.balanceHistory.slice(0, 25) : [],
-                paidMap: p.paidMap && typeof p.paidMap === "object" ? p.paidMap : {},
-                items: p.items.map(normalizeItem)
-              };
-              saveData();
-              return;
+          const rawSync = localStorage.getItem(SYNC_CFG_KEY) || localStorage.getItem("wydatki_gist_v4");
+          if (rawSync) {
+            const g = JSON.parse(rawSync);
+            if (g && typeof g === "object") {
+              state.sync.token = String(g.token || "");
+              state.sync.pass = String(g.pass || g.syncPassword || "");
+              state.sync.gistId = String(g.gistId || "");
+              state.sync.autoSync = g.autoSync !== false;
             }
           }
         } catch (_) {}
 
-        state.data = buildDemoData();
-        saveData();
+        // 3. Scan EVERY key in localStorage to find real user records!
+        const candidates = [];
+        try {
+          const keys = Object.keys(localStorage);
+          for (const k of keys) {
+            if (k === SYNC_CFG_KEY || k === THEME_KEY || k.startsWith("wydatki_gist")) continue;
+            const raw = localStorage.getItem(k);
+            if (!raw || raw[0] !== "{") continue;
+            try {
+              const parsed = JSON.parse(raw);
+              if (parsed && (parsed.dark === true || parsed.theme === "dark") && !foundTheme) foundTheme = "dark";
+              if (parsed && parsed.theme === "light" && !foundTheme) foundTheme = "light";
+              const norm = normalizeVaultObject(parsed);
+              if (!norm) continue;
+
+              let score = 0;
+              if (!norm.isDemo) score += 1000000;
+              if (k === MASTER_KEY) score += 50000;
+              score += norm.items.length * 100;
+              if (norm.balance !== 0 && norm.balance !== 6850) score += 500000;
+
+              candidates.push({ key: k, norm, score, updatedAt: norm.updatedAt });
+            } catch (_) {}
+          }
+        } catch (_) {}
+
+        applyTheme(foundTheme || "dark");
+
+        if (candidates.length > 0) {
+          candidates.sort((a, b) => (b.score - a.score) || (b.updatedAt - a.updatedAt));
+          const winner = candidates[0];
+          if (winner.key !== MASTER_KEY) {
+            state.detectedLegacyKey = winner.key;
+          }
+          state.data = winner.norm;
+          saveState(false);
+          return true;
+        }
+        return false;
       }
 
-      function saveData() {
+      function saveSyncConfig() {
+        try { localStorage.setItem(SYNC_CFG_KEY, JSON.stringify(state.sync)); } catch (_) {}
+        idbSet("sync_cfg", state.sync);
+      }
+
+      function saveState(triggerCloudPush = true) {
+        if (triggerCloudPush) {
+          state.data.isDemo = false;
+          state.data.updatedAt = Date.now();
+        }
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data));
+          localStorage.setItem(MASTER_KEY, JSON.stringify(state.data));
+          if (state.detectedLegacyKey && state.detectedLegacyKey !== MASTER_KEY) {
+            localStorage.setItem(state.detectedLegacyKey, JSON.stringify(toCompatibleStoragePayload(state.data)));
+          }
         } catch (_) {}
+
+        idbSet("app_state", state.data);
+
+        if (triggerCloudPush && state.sync.autoSync && state.sync.token && state.sync.pass && state.sync.gistId && !state.data.isDemo) {
+          clearTimeout(autoPushTimer);
+          autoPushTimer = setTimeout(() => {
+            pushToGist(true);
+          }, 1500);
+        }
+      }
+
+      async function recoverFromIndexedDBIfNeeded() {
+        const idbSync = await idbGet("sync_cfg");
+        if (idbSync && !state.sync.token && idbSync.token) {
+          state.sync = { ...state.sync, ...idbSync };
+          try { localStorage.setItem(SYNC_CFG_KEY, JSON.stringify(state.sync)); } catch (_) {}
+        }
+
+        const idbData = await idbGet("app_state");
+        if (idbData) {
+          const normIdb = normalizeVaultObject(idbData);
+          if (normIdb && !normIdb.isDemo) {
+            if (state.data.isDemo || (normIdb.updatedAt > (state.data.updatedAt || 0))) {
+              state.data = normIdb;
+              saveState(false);
+              render();
+            }
+          }
+        }
       }
 
       /* ======================================================================
-         4. AUDITED FINANCIAL ENGINE (ZERO-DIVISION SAFE, AUTO-RATY, END-MONTH)
+         4. UNIFIED INSTALLMENT, INTEREST & FINANCIAL ENGINE
          ====================================================================== */
-      function hasDayArrived(year, monthIdx, rawDay) {
-        const d = clampDay(rawDay, year, monthIdx);
+      function isInstallmentSettledInMonth(item, year, monthIdx) {
+        const ym = toYM(year, monthIdx);
+        const paidKey = `${item.id}_${ym}`;
+        if (Object.prototype.hasOwnProperty.call(state.data.paidMap, paidKey)) {
+          return Boolean(state.data.paidMap[paidKey]);
+        }
         const targetIdx = year * 12 + monthIdx;
         const todayIdx = TODAY_Y * 12 + TODAY_M;
         if (targetIdx < todayIdx) return true;
         if (targetIdx > todayIdx) return false;
-        return TODAY_D >= d;
+        return TODAY_D >= safeDay(year, monthIdx, item.day);
       }
 
       function getInstallmentMeta(item) {
-        const total = Math.max(1, item.totalInstallments || 1);
-        const before = Math.max(0, Math.min(total - 1, item.paidBefore || 0));
-        const remToSchedule = Math.max(1, total - before);
-        const endYM = addMonths(item.startMonth, remToSchedule - 1);
-
-        const sIdx = ymToIdx(item.startMonth);
-        const eIdx = ymToIdx(endYM);
-        let autoPaid = 0;
-        for (let idx = sIdx; idx <= eIdx; idx++) {
-          const y = Math.floor(idx / 12);
-          const m = ((idx % 12) + 12) % 12;
-          if (hasDayArrived(y, m, item.day)) autoPaid++;
-        }
-
-        const paidCount = Math.min(total, before + autoPaid);
-        const remCount = Math.max(0, total - paidCount);
-        const remPLN = round2(remCount * item.amount);
-        const pct = total > 0 ? Math.round((paidCount / total) * 100) : 0;
+        const totalInst = Math.max(1, item.totalInst || 1);
+        const paidBefore = Math.max(0, Math.min(totalInst - 1, item.paidBefore || 0));
+        const endYM = addMonths(item.start, totalInst - paidBefore - 1);
         const freeFromYM = addMonths(endYM, 1);
 
-        return { total, paidCount, remCount, remPLN, pct, endYM, freeFromYM, isFinished: remCount === 0 };
+        const diffToday = diffMonths(item.start, TODAY_Y, TODAY_M);
+        const curInstNum = paidBefore + diffToday + 1;
+        const activeInCurrentMonth = diffToday >= 0 && curInstNum <= totalInst;
+        const settledInCurrentMonth = activeInCurrentMonth ? isInstallmentSettledInMonth(item, TODAY_Y, TODAY_M) : false;
+
+        let paidCount = 0;
+        if (diffToday < 0) {
+          paidCount = Math.min(totalInst, paidBefore);
+        } else {
+          paidCount = Math.min(totalInst, paidBefore + diffToday + (settledInCurrentMonth ? 1 : 0));
+        }
+
+        const remCount = Math.max(0, totalInst - paidCount);
+        const remPLN = round2(remCount * item.amount);
+        const totalPLN = round2(totalInst * item.amount);
+        const pct = Math.round((paidCount / totalInst) * 100);
+
+        // Interest calculation if basePrice > 0
+        const basePrice = round2(Math.max(0, Number(item.basePrice) || 0));
+        const hasBase = basePrice > 0;
+        const totalInterest = hasBase ? round2(totalPLN - basePrice) : 0;
+        const monthlyInterest = hasBase ? round2(totalInterest / totalInst) : 0;
+        const interestPct = hasBase ? round2((totalInterest / basePrice) * 100) : 0;
+
+        // Current month clear status badge
+        const dueDayThisMonth = safeDay(TODAY_Y, TODAY_M, item.day);
+        let curStatusType = "done";
+        let curStatusLabel = "Zakończona";
+        if (remCount === 0 && !activeInCurrentMonth) {
+          curStatusType = "done";
+          curStatusLabel = "Całość spłacona";
+        } else if (diffToday < 0) {
+          curStatusType = "future";
+          curStatusLabel = `Start: ${fmtMonthYear(item.start)}`;
+        } else if (activeInCurrentMonth) {
+          if (settledInCurrentMonth) {
+            curStatusType = "settled";
+            curStatusLabel = `Ten miesiąc: rozliczona (${pad2(dueDayThisMonth)}.${pad2(TODAY_M + 1)})`;
+          } else {
+            curStatusType = "pending";
+            curStatusLabel = `Płatność ${pad2(dueDayThisMonth)}.${pad2(TODAY_M + 1)}`;
+          }
+        }
+
+        return {
+          totalInst, paidBefore, paidCount, remCount, remPLN, totalPLN, pct,
+          endYM, freeFromYM, isFinished: remCount === 0,
+          hasBase, basePrice, totalInterest, monthlyInterest, interestPct,
+          curStatusType, curStatusLabel
+        };
       }
 
       function getOccurrence(item, year, monthIdx) {
-        if (!item.active) return null;
+        if (item.paused) return null;
         const ym = toYM(year, monthIdx);
-        const targetIdx = ymToIdx(ym);
-        const startIdx = ymToIdx(item.startMonth);
-        const diff = targetIdx - startIdx;
+        const diff = diffMonths(item.start, year, monthIdx);
         if (diff < 0) return null;
 
-        if (item.endMonth && /^\d{4}-\d{2}$/.test(item.endMonth)) {
-          if (targetIdx > ymToIdx(item.endMonth)) return null;
+        if (item.end && /^\d{4}-\d{2}$/.test(item.end)) {
+          if (ymToIdx(ym) > ymToIdx(item.end)) return null;
         }
 
         let instNum = 0;
         let instTotal = 0;
 
-        if (item.type === "onetime") {
-          if (ym !== item.startMonth) return null;
+        if (item.type === "once") {
+          if (ym !== item.start) return null;
         } else if (item.type === "yearly") {
-          if (monthIdx !== parseYM(item.startMonth).monthIdx) return null;
-        } else if (item.type === "installment") {
-          instTotal = Math.max(1, item.totalInstallments || 1);
+          if (monthIdx !== parseYM(item.start).monthIdx) return null;
+        } else if (item.type === "rat") {
+          instTotal = Math.max(1, item.totalInst || 1);
           instNum = (item.paidBefore || 0) + diff + 1;
           if (instNum < 1 || instNum > instTotal) return null;
         }
 
-        const day = clampDay(item.day, year, monthIdx);
+        const day = safeDay(year, monthIdx, item.day);
         const paidKey = `${item.id}_${ym}`;
-        const arrived = hasDayArrived(year, monthIdx, day);
+        const targetIdx = year * 12 + monthIdx;
+        const todayIdx = TODAY_Y * 12 + TODAY_M;
+        const arrived = targetIdx < todayIdx || (targetIdx === todayIdx && TODAY_D >= day);
 
         let isSettled = false;
-        if (item.type === "installment") {
-          isSettled = arrived;
+        if (item.type === "rat") {
+          isSettled = isInstallmentSettledInMonth(item, year, monthIdx);
         } else if (Object.prototype.hasOwnProperty.call(state.data.paidMap, paidKey)) {
           isSettled = Boolean(state.data.paidMap[paidKey]);
         } else if (item.autoPay && arrived) {
           isSettled = true;
         }
 
-        const isAutoType = item.type === "installment" || Boolean(item.autoPay);
+        const isAutoType = item.type === "rat" || Boolean(item.autoPay);
         const isAutoPending = !isSettled && isAutoType;
         const isManualDue = !isSettled && !isAutoType;
 
@@ -1810,7 +2091,7 @@
         const list = [];
         let total = 0, settled = 0, due = 0, manualDue = 0, autoDue = 0;
         let manualCount = 0, overdueCount = 0;
-        let subSum = 0, instSum = 0, otherSum = 0;
+        let subSum = 0, instSum = 0, instSettled = 0, instUnsettled = 0, otherSum = 0, opsUnsettled = 0;
 
         for (const it of state.data.items) {
           const occ = getOccurrence(it, year, monthIdx);
@@ -1830,9 +2111,15 @@
             }
           }
 
-          if (it.type === "subscription") subSum += it.amount;
-          else if (it.type === "installment") instSum += it.amount;
-          else otherSum += it.amount;
+          if (it.type === "rat") {
+            instSum += it.amount;
+            if (occ.isSettled) instSettled += it.amount;
+            else instUnsettled += it.amount;
+          } else {
+            if (it.type === "sub") subSum += it.amount;
+            else otherSum += it.amount;
+            if (!occ.isSettled) opsUnsettled += it.amount;
+          }
         }
 
         list.sort((a, b) => a.day - b.day || b.item.amount - a.item.amount);
@@ -1848,11 +2135,13 @@
           overdueCount,
           subSum: round2(subSum),
           instSum: round2(instSum),
-          otherSum: round2(otherSum)
+          instSettled: round2(instSettled),
+          instUnsettled: round2(instUnsettled),
+          otherSum: round2(otherSum),
+          opsUnsettled: round2(opsUnsettled)
         };
       }
 
-      /* Compute exact integer percentages summing to 100% (Largest Remainder Method) */
       function exactPercentages(values) {
         const sum = values.reduce((a, b) => a + b, 0);
         if (sum <= 0 || values.length === 0) return values.map(() => 0);
@@ -1860,14 +2149,12 @@
         const floors = raw.map((r) => Math.floor(r));
         let rem = 100 - floors.reduce((a, b) => a + b, 0);
         const order = raw.map((r, i) => ({ i, frac: r - floors[i] })).sort((a, b) => b.frac - a.frac);
-        for (let k = 0; k < rem && k < order.length; k++) {
-          floors[order[k].i]++;
-        }
+        for (let k = 0; k < rem && k < order.length; k++) floors[order[k].i]++;
         return floors;
       }
 
       /* ======================================================================
-         5. VIEW 1: OPŁATY (APPLE WALLET + MoM BADGE + CALENDAR + SEARCH)
+         5. VIEW 1: OPŁATY
          ====================================================================== */
       function renderOplatyView() {
         const sum = getMonthSummary(state.year, state.monthIdx);
@@ -1879,7 +2166,6 @@
         const maxD = daysInMonth(state.year, state.monthIdx);
         if (state.selectedDay !== null && state.selectedDay > maxD) state.selectedDay = maxD;
 
-        // MoM comparison badge
         let momHtml = "";
         if (prevSum.total > 0 && sum.total > 0) {
           const diffPLN = round2(sum.total - prevSum.total);
@@ -1893,30 +2179,28 @@
           }
         }
 
-        // Intelligent context pill
         let dotCol = "var(--green)";
         let statusHtml = `Wszystkie płatności w tym miesiącu są rozliczone.`;
         if (state.data.items.length === 0) {
           dotCol = "var(--subtle)";
-          statusHtml = `Twoja lista wydatków jest pusta — dodaj pierwszą opłatę lub ratę.`;
+          statusHtml = `Twoja lista wydatków jest pusta · kliknij Dodaj, aby wpisać pierwszą pozycję.`;
         } else if (sum.list.length === 0) {
           dotCol = "var(--subtle)";
           statusHtml = `Brak zaplanowanych opłat w ${MONTHS_LOC[state.monthIdx]} ${state.year}.`;
         } else if (sum.overdueCount > 0) {
           dotCol = "var(--red)";
-          statusHtml = `Masz <strong>${sum.overdueCount} ${sum.overdueCount === 1 ? "zaległą płatność" : "zaległe płatności"}</strong> • Ręcznie do przelania: <strong>${fmtPLN(sum.manualDue)}</strong>${sum.autoDue > 0 ? ` (${fmtPLN(sum.autoDue)} zejdzie automatycznie)` : ""}.`;
+          statusHtml = `Masz <strong>${sum.overdueCount} ${sum.overdueCount === 1 ? "zaległą płatność" : "zaległe płatności"}</strong> · Ręcznie do opłacenia: <strong>${fmtPLN(sum.manualDue)}</strong>${sum.autoDue > 0 ? ` (${fmtPLN(sum.autoDue)} zejdzie automatycznie)` : ""}.`;
         } else if (sum.manualCount > 0) {
           dotCol = "var(--amber)";
-          statusHtml = `Ręczne przelewy do wykonania: <strong>${sum.manualCount} poz. (${fmtPLN(sum.manualDue)})</strong>${sum.autoDue > 0 ? ` • <strong>${fmtPLN(sum.autoDue)}</strong> schodzi automatycznie` : ""}.`;
+          statusHtml = `Ręczne przelewy do wykonania: <strong>${sum.manualCount} poz. (${fmtPLN(sum.manualDue)})</strong>${sum.autoDue > 0 ? ` · <strong>${fmtPLN(sum.autoDue)}</strong> schodzi automatycznie` : ""}.`;
         } else if (sum.autoDue > 0) {
           dotCol = "var(--blue)";
-          statusHtml = `Ręczne opłaty załatwione • <strong>${fmtPLN(sum.autoDue)}</strong> rozliczy się automatycznie w dniu terminu.`;
+          statusHtml = `Ręczne opłaty załatwione · <strong>${fmtPLN(sum.autoDue)}</strong> rozliczy się automatycznie w dniu terminu.`;
         }
 
         const settledPct = sum.total > 0 ? Math.min(100, (sum.settled / sum.total) * 100) : 0;
         const autoPct = sum.total > 0 ? Math.min(100 - settledPct, (sum.autoDue / sum.total) * 100) : 0;
 
-        // Filter occurrences
         const q = state.oplatyQuery.trim().toLowerCase();
         const filtered = sum.list.filter((o) => {
           if (state.selectedDay !== null && o.day !== state.selectedDay) return false;
@@ -1933,8 +2217,8 @@
         const settledList = filtered.filter((o) => o.isSettled).sort((a, b) => a.day - b.day);
 
         const renderRow = (o) => {
-          const cat = resolveCategory(o.item.category);
-          const isInst = o.item.type === "installment";
+          const cat = resolveCategory(o.item.category, o.item.type);
+          const isInst = o.item.type === "rat";
 
           const leftControl = isInst
             ? `<span class="auto-dot ${o.isSettled ? "done" : ""}" title="Rata rozlicza się automatycznie w dniu terminu">${o.isSettled ? SVG.check : SVG.clock}</span>`
@@ -1955,12 +2239,12 @@
           }
 
           if (isInst) {
-            badges += `<span class="badge ${o.isSettled ? "b-green" : "b-amber"} num">${o.isSettled ? "Auto-spłacona" : "Auto"} • Rata ${o.instNum} z ${o.instTotal}</span>`;
+            badges += `<span class="badge ${o.isSettled ? "b-green" : "b-amber"} num">${o.isSettled ? "Rozliczona" : "Auto"} · Rata ${o.instNum} z ${o.instTotal}</span>`;
           } else if (o.item.autoPay) {
             badges += `<span class="badge b-blue">Auto-karta</span>`;
           } else if (o.item.type === "yearly") {
             badges += `<span class="badge b-teal">Roczna</span>`;
-          } else if (o.item.type === "onetime") {
+          } else if (o.item.type === "once") {
             badges += `<span class="badge b-muted">Jednorazowy</span>`;
           }
 
@@ -1973,7 +2257,7 @@
                   <span>${esc(o.item.name)}</span>
                   ${badges}
                 </div>
-                <div class="w-sub num">${o.day} ${MONTHS_GEN[o.monthIdx]} • ${esc(cat.id)}</div>
+                <div class="w-sub num">${o.day} ${MONTHS_GEN[o.monthIdx]} · ${esc(cat.id)}</div>
               </div>
               <div style="text-align:right;flex-shrink:0">
                 ${fmtRich(o.item.amount, "money-row")}
@@ -1988,13 +2272,13 @@
             <div class="empty-box">
               <div style="font-size:15px;font-weight:700;color:var(--text)">Brak zapisanych wydatków</div>
               <div style="font-size:13px">Dodaj swoją pierwszą subskrypcję, rachunek albo ratę.</div>
-              <button type="button" class="btn-primary" data-quick-add="subscription" style="margin-top:6px">+ Dodaj pierwszy wydatek</button>
+              <button type="button" class="btn-primary" data-quick-add="sub" style="margin-top:6px">+ Dodaj pierwszy wydatek</button>
             </div>
           `;
         } else if (filtered.length === 0) {
           listHtml = `
             <div class="empty-box">
-              <div style="font-size:14px;font-weight:600;color:var(--text)">Brak pozycji dla wybranych kryteriów</div>
+              <div style="font-size:14px;font-weight:600;color:var(--text)">Brak pozycji w tym widoku</div>
               ${state.selectedDay !== null || state.oplatyFilter !== "all" || q
                 ? `<button type="button" class="btn-soft" id="btnResetFilters">Pokaż cały miesiąc</button>`
                 : ""}
@@ -2017,7 +2301,6 @@
           }
         }
 
-        // Calendar Grid
         const offset = (new Date(state.year, state.monthIdx, 1).getDay() + 6) % 7;
         const byDay = {};
         for (const o of sum.list) {
@@ -2032,7 +2315,7 @@
           const isToday = isCurMonth && d === TODAY_D;
           const isSel = state.selectedDay === d;
           const dots = dItems.slice(0, 4).map((x) => {
-            const c = x.isOverdue ? "var(--red)" : x.isSettled ? "var(--green)" : x.item.type === "installment" ? "var(--amber)" : "var(--blue)";
+            const c = x.isOverdue ? "var(--red)" : x.isSettled ? "#30D158" : x.item.type === "rat" ? "#FF9F0A" : "var(--blue)";
             return `<span class="cal-dot" style="background:${c}"></span>`;
           }).join("");
 
@@ -2068,26 +2351,26 @@
               <div class="hero-top">
                 <div>
                   <div class="eyebrow" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-                    <span>Bilans miesiąca • ${MONTHS_NOM[state.monthIdx]} ${state.year}</span>
+                    <span>Bilans miesiąca · ${MONTHS_NOM[state.monthIdx]} ${state.year}</span>
                     ${momHtml}
                   </div>
                   ${fmtRich(sum.total, "money-hero")}
                 </div>
                 <div class="hero-stats">
                   <div>
-                    <div class="eyebrow" style="display:flex;align-items:center;gap:6px"><span class="dot" style="background:var(--green)"></span>Rozliczone</div>
+                    <div class="eyebrow" style="display:flex;align-items:center;gap:6px"><span class="dot" style="background:#30D158"></span>Rozliczone</div>
                     ${fmtRich(sum.settled, "money-kpi")}
                     <div class="num" style="font-size:12px;color:var(--muted);margin-top:2px">${sum.total > 0 ? Math.round(settledPct) : 0}% sumy miesiąca</div>
                   </div>
                   <div>
                     <div class="eyebrow" style="display:flex;align-items:center;gap:6px"><span class="dot" style="background:var(--blue)"></span>Zostało do zapłaty</div>
                     ${fmtRich(sum.due, "money-kpi")}
-                    <div class="num" style="font-size:12px;color:var(--muted);margin-top:2px">${fmtShort(sum.manualDue)} ręcznie • ${fmtShort(sum.autoDue)} auto i raty</div>
+                    <div class="num" style="font-size:12px;color:var(--muted);margin-top:2px">${fmtShort(sum.manualDue)} ręcznie · ${fmtShort(sum.autoDue)} auto i raty</div>
                   </div>
                 </div>
               </div>
               <div class="progress-track">
-                <div class="progress-seg" style="width:${settledPct}%;background:var(--green)"></div>
+                <div class="progress-seg" style="width:${settledPct}%;background:#30D158"></div>
                 <div class="progress-seg" style="width:${autoPct}%;background:var(--blue);opacity:0.55"></div>
               </div>
             </section>
@@ -2096,9 +2379,9 @@
               <section class="card">
                 <div class="card-head">
                   <div class="pills">
-                    ${state.selectedDay !== null ? `<button type="button" class="pill accent num" id="btnClearDay">Filtr: ${state.selectedDay} ${MONTHS_GEN[state.monthIdx]} × Pokaż wszystkie</button>` : ""}
+                    ${state.selectedDay !== null ? `<button type="button" class="pill accent num" id="btnClearDay">Filtr: ${state.selectedDay} ${MONTHS_GEN[state.monthIdx]} ×</button>` : ""}
                     <button type="button" class="pill ${state.oplatyFilter === "all" ? "active" : ""}" data-ofilter="all">Wszystkie</button>
-                    <button type="button" class="pill ${state.oplatyFilter === "manual" ? "active" : ""}" data-ofilter="manual">Ręczne do opłacenia</button>
+                    <button type="button" class="pill ${state.oplatyFilter === "manual" ? "active" : ""}" data-ofilter="manual">Ręczne</button>
                     <button type="button" class="pill ${state.oplatyFilter === "auto" ? "active" : ""}" data-ofilter="auto">Auto i Raty</button>
                   </div>
                   <div class="search-inline">
@@ -2121,8 +2404,8 @@
 
                 <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:12px">
                   <span style="display:inline-flex;align-items:center;gap:4px"><span class="cal-dot" style="background:var(--red)"></span>Zaległa</span>
-                  <span style="display:inline-flex;align-items:center;gap:4px"><span class="cal-dot" style="background:var(--green)"></span>Rozliczona</span>
-                  <span style="display:inline-flex;align-items:center;gap:4px"><span class="cal-dot" style="background:var(--amber)"></span>Rata</span>
+                  <span style="display:inline-flex;align-items:center;gap:4px"><span class="cal-dot" style="background:#30D158"></span>Rozliczona</span>
+                  <span style="display:inline-flex;align-items:center;gap:4px"><span class="cal-dot" style="background:#FF9F0A"></span>Przyszła rata</span>
                   <span style="display:inline-flex;align-items:center;gap:4px"><span class="cal-dot" style="background:var(--blue)"></span>Opłata</span>
                 </div>
 
@@ -2146,47 +2429,73 @@
       }
 
       /* ======================================================================
-         6. VIEW 2: RATY (CASHFLOW RELIEF TRACKER + 12M SVG + GANTT TIMELINE)
+         6. VIEW 2: RATY (UNIFIED GREEN/ORANGE CHART + GANTT + INTEREST KPI)
          ====================================================================== */
       function renderRatyView() {
         const allInst = state.data.items
-          .filter((i) => i.active && i.type === "installment")
+          .filter((i) => !i.paused && i.type === "rat")
           .map((item) => ({ item, meta: getInstallmentMeta(item) }));
 
         const activeInst = allInst.filter((x) => !x.meta.isFinished);
-        const selMonthSum = round2(
-          allInst.filter((x) => Boolean(getOccurrence(x.item, state.year, state.monthIdx))).reduce((s, x) => s + x.item.amount, 0)
-        );
+        const isViewingCurrentMonth = state.year === TODAY_Y && state.monthIdx === TODAY_M;
+
+        // Selected month summary for KPI 1
+        let selMonthTotal = 0, selMonthSettled = 0, selMonthCount = 0;
+        for (const x of allInst) {
+          const occ = getOccurrence(x.item, state.year, state.monthIdx);
+          if (occ) {
+            selMonthCount++;
+            selMonthTotal += x.item.amount;
+            if (occ.isSettled) selMonthSettled += x.item.amount;
+          }
+        }
+        selMonthTotal = round2(selMonthTotal);
+        selMonthSettled = round2(selMonthSettled);
+
+        // KPI 2: Strictly future UNPAID installments
         const totalRemainingPLN = round2(activeInst.reduce((s, x) => s + x.meta.remPLN, 0));
 
+        // KPI 3: Nearest budget relief
         const sortedByEnd = [...activeInst].sort((a, b) => ymToIdx(a.meta.endYM) - ymToIdx(b.meta.endYM));
         const nearest = sortedByEnd[0] || null;
 
-        // 12-Month Step-down SVG
-        const months12 = [];
-        const baseNowSum = round2(
-          allInst.filter((x) => Boolean(getOccurrence(x.item, TODAY_Y, TODAY_M))).reduce((s, x) => s + x.item.amount, 0)
-        );
+        // KPI 4: Interest Cost across installments with basePrice > 0
+        const withBase = activeInst.filter((x) => x.meta.hasBase);
+        const monthlyInterestSum = round2(withBase.reduce((s, x) => s + Math.max(0, x.meta.monthlyInterest), 0));
+        const totalOverpaySum = round2(withBase.reduce((s, x) => s + Math.max(0, x.meta.totalInterest), 0));
 
+        // 12-Month Step-down Bar Chart WITH GREEN SETTLED vs ORANGE FUTURE STACKING!
+        const months12 = [];
         for (let k = 0; k < 12; k++) {
           const ym = addMonths(TODAY_YM, k);
           const p = parseYM(ym);
-          let mSum = 0;
+          let settledSum = 0;
+          let futureSum = 0;
           for (const x of allInst) {
-            if (getOccurrence(x.item, p.year, p.monthIdx)) mSum += x.item.amount;
+            const occ = getOccurrence(x.item, p.year, p.monthIdx);
+            if (!occ) continue;
+            if (occ.isSettled) settledSum += x.item.amount;
+            else futureSum += x.item.amount;
           }
-          mSum = round2(mSum);
-          const freed = round2(Math.max(0, baseNowSum - mSum));
-          months12.push({ ym, full: fmtMonthYear(ym), label: `${MONTHS_SHORT[p.monthIdx]} ${String(p.year).slice(2)}`, sum: mSum, freed });
+          settledSum = round2(settledSum);
+          futureSum = round2(futureSum);
+          months12.push({
+            ym,
+            full: fmtMonthYear(ym),
+            label: `${MONTHS_SHORT[p.monthIdx]} ${String(p.year).slice(2)}`,
+            settledSum,
+            futureSum,
+            totalSum: round2(settledSum + futureSum)
+          });
         }
 
-        const maxBar = Math.max(100, ...months12.map((m) => m.sum));
+        const peak12 = Math.max(100, ...months12.map((m) => m.totalSum));
         const W = 740, H = 196, pL = 48, pR = 14, pT = 18, pB = 28;
         const plotW = W - pL - pR, plotH = H - pT - pB;
         const colW = plotW / 12;
 
         const gridSvg = [0, 0.5, 1].map((f) => {
-          const val = maxBar * f;
+          const val = peak12 * f;
           const y = pT + plotH - f * plotH;
           return `
             <line x1="${pL}" y1="${y}" x2="${W - pR}" y2="${y}" stroke="var(--line)" stroke-width="1"/>
@@ -2195,22 +2504,33 @@
         }).join("");
 
         const barsSvg = months12.map((m, i) => {
-          const bh = m.sum > 0 ? Math.max(4, (m.sum / maxBar) * plotH) : 3;
           const bx = pL + i * colW + (colW - 28) / 2;
-          const by = pT + plotH - bh;
-          const tip = `${m.full}|Raty: ${fmtPLN(m.sum)}${m.freed > 0 ? " (luźniej o +" + fmtPLN(m.freed) + "/mies.)" : ""}`;
+          const hSettled = m.settledSum > 0 ? Math.max(3, (m.settledSum / peak12) * plotH) : 0;
+          const hFuture = m.futureSum > 0 ? Math.max(3, (m.futureSum / peak12) * plotH) : 0;
+          const ySettled = pT + plotH - hSettled;
+          const yFuture = ySettled - hFuture;
+
+          let tipParts = [];
+          if (m.settledSum > 0) tipParts.push(`Rozliczone: ${fmtPLN(m.settledSum)}`);
+          if (m.futureSum > 0) tipParts.push(`Do spłaty: ${fmtPLN(m.futureSum)}`);
+          if (tipParts.length === 0) tipParts.push("Brak rat (0,00 zł)");
+          const tip = `${m.full} · Razem: ${fmtPLN(m.totalSum)}|${tipParts.join(" · ")}`;
+
           return `
             <g class="svg-hit" data-tip="${esc(tip)}" data-jump-ym="${m.ym}">
-              <rect x="${bx}" y="${by}" width="28" height="${bh}" rx="6" fill="${m.sum > 0 ? "var(--amber)" : "var(--green)"}"/>
+              <rect x="${bx}" y="${pT}" width="28" height="${plotH}" fill="transparent"/>
+              ${m.totalSum === 0 ? `<rect x="${bx}" y="${pT + plotH - 3}" width="28" height="3" rx="1.5" fill="var(--surface-hover)"/>` : ""}
+              ${hSettled > 0 ? `<rect x="${bx}" y="${ySettled}" width="28" height="${hSettled}" rx="5" fill="#30D158"/>` : ""}
+              ${hFuture > 0 ? `<rect x="${bx}" y="${yFuture}" width="28" height="${hFuture}" rx="5" fill="#FF9F0A"/>` : ""}
               <text x="${bx + 14}" y="${H - 8}" text-anchor="middle" fill="var(--muted)" font-size="10.5">${m.label}</text>
             </g>
           `;
         }).join("");
 
-        let freeFromText = "Twój budżet jest wolny od rat";
+        let freeFromText = "Budżet wolny od rat";
         if (nearest) {
           const fp = parseYM(nearest.meta.freeFromYM);
-          freeFromText = `+${fmtPLN(nearest.item.amount)} / mies. luźniej od ${MONTHS_GEN[fp.monthIdx]} ${fp.year} (${esc(nearest.item.name)})`;
+          freeFromText = `+${fmtPLN(nearest.item.amount)}/mies. od ${MONTHS_GEN[fp.monthIdx]} ${fp.year} (${esc(nearest.item.name)})`;
         }
 
         return `
@@ -2218,22 +2538,29 @@
             <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap">
               <div>
                 <h1 style="font-size:23px;font-weight:700;letter-spacing:-0.025em">Tracker Rat</h1>
-                <div style="font-size:13px;color:var(--muted)">Automatyczne rozliczanie rat w dniu płatności i harmonogram uwalniania gotówki</div>
+                <div style="font-size:13px;color:var(--muted)">Automatyczne rozliczanie rat w dniu płatności, kalkulator odsetek i oś uwalniania gotówki</div>
               </div>
-              <button type="button" class="btn-primary" data-quick-add="installment">+ Dodaj nową ratę</button>
+              <div style="display:flex;gap:8px;align-items:center">
+                ${!isViewingCurrentMonth ? `<button type="button" class="pill accent" id="btnRatyBackToday">Pokaż bieżący miesiąc (${MONTHS_SHORT[TODAY_M]} ${TODAY_Y})</button>` : ""}
+                <button type="button" class="btn-primary" data-quick-add="rat">+ Dodaj nową ratę</button>
+              </div>
             </div>
 
-            <section class="grid-kpi-3">
+            <section class="grid-kpi-4">
               <div class="card">
                 <div class="eyebrow">Suma rat (${MONTHS_NOM[state.monthIdx]} ${state.year})</div>
-                ${fmtRich(selMonthSum, "money-kpi")}
-                <div class="num" style="font-size:12px;color:var(--muted);margin-top:6px">${activeInst.length} aktywnych harmonogramów</div>
+                ${fmtRich(selMonthTotal, "money-kpi")}
+                <div class="num" style="font-size:12px;color:var(--muted);margin-top:6px">
+                  ${selMonthSettled > 0
+                    ? `<span style="color:var(--green-text);font-weight:600">Rozliczono: ${fmtPLN(selMonthSettled)}</span>${selMonthTotal - selMonthSettled > 0 ? ` · Zostało: ${fmtPLN(selMonthTotal - selMonthSettled)}` : ""}`
+                    : `${selMonthCount} aktywnych w tym miesiącu`}
+                </div>
               </div>
 
               <div class="card">
                 <div class="eyebrow">Łącznie pozostało do spłaty</div>
                 ${fmtRich(totalRemainingPLN, "money-kpi")}
-                <div class="num" style="font-size:12px;color:var(--muted);margin-top:6px">Suma wszystkich przyszłych rat</div>
+                <div class="num" style="font-size:12px;color:var(--muted);margin-top:6px">Tylko przyszłe, jeszcze niespłacone raty</div>
               </div>
 
               <div class="card">
@@ -2241,20 +2568,36 @@
                 ${nearest ? fmtRich(nearest.item.amount, "money-kpi") : `<div class="money-kpi">0<span class="cents">,00 zł</span></div>`}
                 <div class="num" style="font-size:12px;color:var(--green-text);font-weight:600;margin-top:6px">${freeFromText}</div>
               </div>
+
+              <div class="card">
+                <div class="eyebrow">Koszt odsetek</div>
+                ${withBase.length > 0
+                  ? `${fmtRich(monthlyInterestSum, "money-kpi")}
+                     <div class="num" style="font-size:12px;color:${totalOverpaySum > 0 ? "var(--amber-text)" : "var(--green-text)"};font-weight:600;margin-top:6px">
+                       ${totalOverpaySum > 0 ? `Miesięcznie · +${fmtPLN(totalOverpaySum)} nadpłaty łącznie` : "Raty 0% · 0,00 zł nadpłaty"}
+                     </div>`
+                  : `<div class="money-kpi">0<span class="cents">,00 zł</span></div>
+                     <div style="font-size:11.5px;color:var(--muted);margin-top:6px">Podaj cenę sprzętu / pożyczki w edycji raty, aby policzyć odsetki</div>`
+                }
+              </div>
             </section>
 
             ${allInst.length === 0
               ? `<div class="card empty-box">
                   <div style="font-size:16px;font-weight:700;color:var(--text)">Nie masz żadnych zapisanych rat</div>
-                  <div style="font-size:13px">Dodaj ratę 0% lub kredyt, aby widzieć kiedy uwolni się Twój miesięczny budżet.</div>
-                  <button type="button" class="btn-primary" data-quick-add="installment" style="margin-top:6px">+ Dodaj pierwszą ratę</button>
+                  <div style="font-size:13px">Dodaj ratę 0% lub kredyt, aby śledzić postęp spłaty i koszt odsetek.</div>
+                  <button type="button" class="btn-primary" data-quick-add="rat" style="margin-top:6px">+ Dodaj pierwszą ratę</button>
                 </div>`
               : `
                 <section class="card" style="margin-bottom:20px">
                   <div class="card-head">
                     <div>
                       <h2 class="card-title">Schodzenie rat (kolejne 12 miesięcy)</h2>
-                      <div style="font-size:12px;color:var(--muted)">Najedź na słupek, aby zobaczyć kwotę ulgi; kliknij, aby otworzyć miesiąc</div>
+                      <div style="font-size:12px;color:var(--muted)">Zielony oznacza raty już rozliczone w danym miesiącu, a pomarańczowy przyszłe raty do spłaty</div>
+                    </div>
+                    <div style="display:flex;gap:12px;font-size:11.5px;color:var(--muted)">
+                      <span style="display:inline-flex;align-items:center;gap:5px"><span class="dot" style="background:#30D158"></span>Rozliczona</span>
+                      <span style="display:inline-flex;align-items:center;gap:5px"><span class="dot" style="background:#FF9F0A"></span>Przyszła rata</span>
                     </div>
                   </div>
                   <div class="chart-box">
@@ -2269,8 +2612,8 @@
                   <div class="card-head">
                     <h2 class="card-title">Oś czasu Gantta (12 miesięcy od dziś)</h2>
                     <div style="display:flex;gap:12px;font-size:11.5px;color:var(--muted)">
-                      <span style="display:inline-flex;align-items:center;gap:5px"><span class="dot" style="background:var(--green)"></span>Rozliczona</span>
-                      <span style="display:inline-flex;align-items:center;gap:5px"><span class="dot" style="background:var(--amber)"></span>Przyszła rata</span>
+                      <span style="display:inline-flex;align-items:center;gap:5px"><span class="dot" style="background:#30D158"></span>Rozliczona</span>
+                      <span style="display:inline-flex;align-items:center;gap:5px"><span class="dot" style="background:#FF9F0A"></span>Przyszła rata</span>
                     </div>
                   </div>
                   <div class="gantt-row" style="padding-top:0;font-size:10.5px;color:var(--muted);font-weight:600">
@@ -2282,7 +2625,8 @@
                       const p = parseYM(m.ym);
                       const occ = getOccurrence(item, p.year, p.monthIdx);
                       if (!occ) return `<div class="gantt-cell"></div>`;
-                      const tip = `${item.name} (${m.full})|Rata ${occ.instNum} z ${occ.instTotal} • ${fmtPLN(item.amount)}`;
+                      const stTxt = occ.isSettled ? "Rozliczona" : "Przyszła rata";
+                      const tip = `${item.name} (${m.full})|Rata ${occ.instNum} z ${occ.instTotal} · ${fmtPLN(item.amount)} · ${stTxt}`;
                       return `<div class="gantt-cell ${occ.isSettled ? "paid" : "future"} svg-hit" data-tip="${esc(tip)}"></div>`;
                     }).join("");
                     return `
@@ -2296,29 +2640,53 @@
 
                 <div class="grid-cards-2">
                   ${allInst.map(({ item, meta }) => {
-                    const cat = resolveCategory(item.category);
-                    const curOcc = getOccurrence(item, state.year, state.monthIdx);
+                    const cat = resolveCategory(item.category, "rat");
+                    const pillCls = meta.curStatusType === "settled" || meta.curStatusType === "done"
+                      ? "b-green"
+                      : meta.curStatusType === "pending"
+                      ? "b-amber"
+                      : "b-blue";
+
+                    let interestBadge = "";
+                    if (meta.hasBase) {
+                      if (meta.totalInterest > 0.01) {
+                        interestBadge = `<span class="badge b-amber num">Odsetki: ${fmtPLN(meta.monthlyInterest)}/mies. (+${fmtPLN(meta.totalInterest)} · +${meta.interestPct.toFixed(1).replace(".", ",")}%)</span>`;
+                      } else if (Math.abs(meta.totalInterest) <= 0.01) {
+                        interestBadge = `<span class="badge b-green num">Raty 0% (0,00 zł odsetek)</span>`;
+                      } else {
+                        interestBadge = `<span class="badge b-green num">Taniej o ${fmtPLN(Math.abs(meta.totalInterest))} poniżej ceny bazowej</span>`;
+                      }
+                    }
+
                     return `
-                      <div class="card" style="display:flex;flex-direction:column;gap:13px">
+                      <div class="card" style="display:flex;flex-direction:column;gap:12px">
                         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
                           <div style="display:flex;align-items:center;gap:10px;min-width:0">
                             <span class="squircle ${cat.cls}">${SVG[cat.icon]}</span>
                             <div style="min-width:0">
                               <div style="font-size:15.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(item.name)}</div>
-                              <div class="num" style="font-size:12px;color:var(--muted)">Każdego ${item.day}. dnia mies. • Ostatnia rata: ${fmtMonthYear(meta.endYM)}</div>
+                              <div class="num" style="font-size:12px;color:var(--muted)">Każdego ${item.day}. dnia mies. · Ostatnia rata: ${fmtMonthYear(meta.endYM)}</div>
                             </div>
                           </div>
                           ${fmtRich(item.amount, "money-row")}
                         </div>
 
                         <div>
-                          <div class="num" style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px">
-                            <span style="font-weight:600">${curOcc ? `Bieżąca rata ${curOcc.instNum} z ${meta.total}` : `Spłacono ${meta.paidCount} z ${meta.total}`} (${meta.pct}%)</span>
-                            <span style="color:var(--muted)">Pozostało: <strong style="color:var(--text)">${fmtPLN(meta.remPLN)}</strong></span>
+                          <div class="num" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;margin-bottom:7px">
+                            <span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap">
+                              <strong>Spłacono ${meta.paidCount} z ${meta.totalInst} rat (${meta.pct}%)</strong>
+                              <span class="badge ${pillCls}">${esc(meta.curStatusLabel)}</span>
+                            </span>
+                            <span style="color:var(--muted)">Pozostało: <strong style="color:var(--text)">${fmtPLN(meta.remPLN)}</strong> (${meta.remCount})</span>
                           </div>
                           <div class="progress-track">
-                            <div class="progress-seg" style="width:${meta.pct}%;background:${meta.isFinished ? "var(--green)" : "var(--amber)"}"></div>
+                            <div class="progress-seg" style="width:${meta.pct}%;background:${meta.isFinished ? "#30D158" : "#FF9F0A"}"></div>
                           </div>
+                        </div>
+
+                        <div class="num" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted);padding-top:2px">
+                          <span>Łącznie całość: <strong style="color:var(--text)">${fmtPLN(meta.totalPLN)}</strong>${meta.hasBase ? ` · Cena / pożyczono: <strong style="color:var(--text)">${fmtPLN(meta.basePrice)}</strong>` : ""}</span>
+                          ${interestBadge}
                         </div>
 
                         <div style="display:flex;justify-content:flex-end;gap:8px;padding-top:6px;border-top:1px solid var(--line)">
@@ -2336,7 +2704,7 @@
       }
 
       /* ======================================================================
-         7. VIEW 3: ANALIZA (HORIZON 3M/6M/9M/12M/YEAR + DONUT 100% + WHAT-IF)
+         7. VIEW 3: ANALIZA (3 TRYBY HORYZONTU: OD DZIŚ / PEŁNE / OD KOLEJNEGO)
          ====================================================================== */
       function getHorizonData() {
         const listYM = [];
@@ -2344,23 +2712,47 @@
           for (let m = 0; m < 12; m++) listYM.push(toYM(state.analizaYear, m));
         } else {
           const count = state.horizonMode === "3m" ? 3 : state.horizonMode === "6m" ? 6 : state.horizonMode === "9m" ? 9 : 12;
-          const base = addMonths(TODAY_YM, state.horizonOffset);
+          const offset = state.horizonStartMode === "next" ? 1 : 0;
+          const base = addMonths(TODAY_YM, offset);
           for (let k = 0; k < count; k++) listYM.push(addMonths(base, k));
         }
 
-        let totalSum = 0, instSum = 0, opsSum = 0, totalDays = 0;
+        const onlyRemainingInCurrent = state.horizonMode !== "year" && state.horizonStartMode === "rem";
+
+        let totalSum = 0, instSum = 0, opsSum = 0, settledAlreadySum = 0, totalDays = 0;
         const catTotals = {};
         const itemBreakdown = {};
 
         const months = listYM.map((ym) => {
           const p = parseYM(ym);
-          totalDays += daysInMonth(p.year, p.monthIdx);
+          const isTodayM = ym === TODAY_YM;
+          totalDays += isTodayM && onlyRemainingInCurrent
+            ? Math.max(1, daysInMonth(p.year, p.monthIdx) - TODAY_D + 1)
+            : daysInMonth(p.year, p.monthIdx);
+
           const s = getMonthSummary(p.year, p.monthIdx);
-          totalSum += s.total;
-          instSum += s.instSum;
-          opsSum += (s.subSum + s.otherSum);
+
+          let mSettled = 0;
+          let mInstUnsettled = 0;
+          let mOpsUnsettled = 0;
 
           for (const o of s.list) {
+            if (onlyRemainingInCurrent && isTodayM && o.isSettled) {
+              continue; // Skip already settled December installments/bills in "Od dziś (tylko pozostałe)"
+            }
+
+            if (o.isSettled) {
+              mSettled += o.item.amount;
+            } else if (o.item.type === "rat") {
+              mInstUnsettled += o.item.amount;
+            } else {
+              mOpsUnsettled += o.item.amount;
+            }
+
+            if (o.item.type === "rat") instSum += o.item.amount;
+            else opsSum += o.item.amount;
+            totalSum += o.item.amount;
+
             catTotals[o.item.category] = round2((catTotals[o.item.category] || 0) + o.item.amount);
             if (!itemBreakdown[o.item.id]) {
               itemBreakdown[o.item.id] = { item: o.item, count: 0, sum: 0 };
@@ -2369,20 +2761,23 @@
             itemBreakdown[o.item.id].sum = round2(itemBreakdown[o.item.id].sum + o.item.amount);
           }
 
+          settledAlreadySum += mSettled;
+
           return {
             ym,
             full: fmtMonthYear(ym),
             label: state.horizonMode === "year" ? MONTHS_SHORT[p.monthIdx] : `${MONTHS_SHORT[p.monthIdx]} ${String(p.year).slice(2)}`,
-            instSum: s.instSum,
-            opsSum: round2(s.subSum + s.otherSum),
-            total: s.total
+            settledPart: round2(mSettled),
+            instPart: round2(mInstUnsettled),
+            opsPart: round2(mOpsUnsettled),
+            total: round2(mSettled + mInstUnsettled + mOpsUnsettled)
           };
         });
 
         const firstIdx = ymToIdx(listYM[0]);
         const lastIdx = ymToIdx(listYM[listYM.length - 1]);
         const endingCount = state.data.items
-          .filter((i) => i.active && i.type === "installment")
+          .filter((i) => !i.paused && i.type === "rat")
           .filter((i) => {
             const eIdx = ymToIdx(getInstallmentMeta(i).endYM);
             return eIdx >= firstIdx && eIdx <= lastIdx;
@@ -2392,10 +2787,11 @@
           months,
           count: Math.max(1, months.length),
           totalDays: Math.max(1, totalDays),
-          rangeLabel: `${fmtMonthYear(listYM[0])} – ${fmtMonthYear(listYM[listYM.length - 1])}`,
+          rangeLabel: `${fmtMonthYear(listYM[0])} - ${fmtMonthYear(listYM[listYM.length - 1])}`,
           totalSum: round2(totalSum),
           instSum: round2(instSum),
           opsSum: round2(opsSum),
+          settledAlreadySum: round2(settledAlreadySum),
           endingCount,
           catTotals,
           breakdown: Object.values(itemBreakdown).sort((a, b) => b.sum - a.sum)
@@ -2407,7 +2803,6 @@
         const safeTotal = hz.totalSum > 0 ? hz.totalSum : 0;
         const [instPct, opsPct] = safeTotal > 0 ? exactPercentages([hz.instSum, hz.opsSum]) : [0, 0];
 
-        // Stacked Bar Chart SVG (Zero-Division Safe!)
         const maxM = Math.max(100, ...hz.months.map((m) => m.total));
         const W = 740, H = 196, pL = 48, pR = 14, pT = 16, pB = 28;
         const plotW = W - pL - pR, plotH = H - pT - pB;
@@ -2424,39 +2819,50 @@
 
         const barsSvg = hz.months.map((m, idx) => {
           const x = pL + idx * colW + (colW - bw) / 2;
-          const hOps = (m.opsSum / maxM) * plotH;
-          const hInst = (m.instSum / maxM) * plotH;
-          const yOps = pT + plotH - hOps;
+          const hSet = (m.settledPart / maxM) * plotH;
+          const hOps = (m.opsPart / maxM) * plotH;
+          const hInst = (m.instPart / maxM) * plotH;
+
+          const ySet = pT + plotH - hSet;
+          const yOps = ySet - hOps;
           const yInst = yOps - hInst;
-          const tip = `${m.full}|Razem: ${fmtPLN(m.total)} • Opłaty: ${fmtPLN(m.opsSum)} • Raty: ${fmtPLN(m.instSum)}`;
+
+          const parts = [];
+          if (m.settledPart > 0) parts.push(`Rozliczone: ${fmtPLN(m.settledPart)}`);
+          if (m.instPart > 0) parts.push(`Raty do spłaty: ${fmtPLN(m.instPart)}`);
+          if (m.opsPart > 0) parts.push(`Opłaty do zapłaty: ${fmtPLN(m.opsPart)}`);
+          if (parts.length === 0) parts.push("0,00 zł");
+          const tip = `${m.full} · Razem: ${fmtPLN(m.total)}|${parts.join(" · ")}`;
+
           return `
             <g class="svg-hit" data-tip="${esc(tip)}" data-jump-ym="${m.ym}">
               <rect x="${x}" y="${pT}" width="${bw}" height="${plotH}" fill="transparent"/>
+              ${m.total === 0 ? `<rect x="${x}" y="${pT + plotH - 3}" width="${bw}" height="3" rx="1.5" fill="var(--surface-hover)"/>` : ""}
+              ${hSet > 0 ? `<rect x="${x}" y="${ySet}" width="${bw}" height="${hSet}" rx="4" fill="#30D158"/>` : ""}
               ${hOps > 0 ? `<rect x="${x}" y="${yOps}" width="${bw}" height="${hOps}" rx="4" fill="var(--blue)"/>` : ""}
-              ${hInst > 0 ? `<rect x="${x}" y="${yInst}" width="${bw}" height="${hInst}" rx="4" fill="var(--amber)"/>` : ""}
+              ${hInst > 0 ? `<rect x="${x}" y="${yInst}" width="${bw}" height="${hInst}" rx="4" fill="#FF9F0A"/>` : ""}
               <text x="${x + bw / 2}" y="${H - 8}" text-anchor="middle" fill="var(--muted)" font-size="10.5">${m.label}</text>
             </g>
           `;
         }).join("");
 
-        // Donut SVG (width="176" height="176", percentages guaranteed to sum to 100%)
+        // Donut SVG ( strictly width="170" height="170" )
         const catEntries = Object.entries(hz.catTotals).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
         const catPcts = exactPercentages(catEntries.map(([, v]) => v));
-        const R = 66, CIRC = 2 * Math.PI * R;
+        const R = 64, CIRC = 2 * Math.PI * R;
         let off = 0;
         const donutArcs = safeTotal > 0 ? catEntries.map(([cid, val], i) => {
           const cat = resolveCategory(cid);
           const frac = val / safeTotal;
           const dash = catEntries.length === 1 ? CIRC : Math.max(0, frac * CIRC - 2);
           const tip = `${cat.id}|${fmtPLN(val)} (${catPcts[i]}%)`;
-          const el = `<circle class="svg-hit" data-tip="${esc(tip)}" cx="88" cy="88" r="${R}" fill="none" stroke="${cat.hex}" stroke-width="18" stroke-dasharray="${dash} ${CIRC}" stroke-dashoffset="${-off}" transform="rotate(-90 88 88)"/>`;
+          const el = `<circle class="svg-hit" data-tip="${esc(tip)}" cx="85" cy="85" r="${R}" fill="none" stroke="${cat.hex}" stroke-width="18" stroke-dasharray="${dash} ${CIRC}" stroke-dashoffset="${-off}" transform="rotate(-90 85 85)"/>`;
           off += frac * CIRC;
           return el;
         }).join("") : "";
 
-        // What-if simulator
-        const simItems = state.data.items.filter((i) => i.type === "subscription" || i.type === "yearly");
-        const paused = simItems.filter((i) => !i.active);
+        const simItems = state.data.items.filter((i) => i.type === "sub" || i.type === "yearly");
+        const paused = simItems.filter((i) => i.paused);
         const savedMonth = round2(paused.reduce((s, i) => s + (i.type === "yearly" ? i.amount / 12 : i.amount), 0));
         const savedYear = round2(paused.reduce((s, i) => s + (i.type === "yearly" ? i.amount : i.amount * 12), 0));
 
@@ -2466,7 +2872,7 @@
               <div class="card-head">
                 <div>
                   <h1 class="card-title" style="font-size:20px">Prognoza wydatków w horyzoncie</h1>
-                  <div class="num" style="font-size:12.5px;color:var(--muted)">Okres: ${hz.rangeLabel}</div>
+                  <div class="num" style="font-size:12.5px;color:var(--muted)">Okres: ${hz.rangeLabel}${state.horizonMode !== "year" && state.horizonStartMode === "rem" ? " (w bieżącym miesiącu tylko nierozliczone)" : ""}</div>
                 </div>
 
                 ${state.horizonMode === "year" ? `
@@ -2477,8 +2883,9 @@
                   </div>
                 ` : `
                   <div class="pills">
-                    <button type="button" class="pill ${state.horizonOffset === 0 ? "active" : ""}" data-hoff="0">Od bieżącego miesiąca</button>
-                    <button type="button" class="pill ${state.horizonOffset === 1 ? "active" : ""}" data-hoff="1">Od kolejnego miesiąca</button>
+                    <button type="button" class="pill ${state.horizonStartMode === "rem" ? "active" : ""}" data-hstart="rem">Od dziś (tylko pozostałe)</button>
+                    <button type="button" class="pill ${state.horizonStartMode === "full" ? "active" : ""}" data-hstart="full">Pełne miesiące (od bieżącego)</button>
+                    <button type="button" class="pill ${state.horizonStartMode === "next" ? "active" : ""}" data-hstart="next">Od kolejnego miesiąca</button>
                   </div>
                 `}
               </div>
@@ -2493,9 +2900,13 @@
 
               <div class="grid-kpi-3" style="margin-bottom:16px">
                 <div class="settings-box" style="padding:16px">
-                  <div class="eyebrow">Łączny koszt w okresie</div>
+                  <div class="eyebrow">${state.horizonStartMode === "rem" && state.horizonMode !== "year" ? "Pozostało do wydania w okresie" : "Łączny koszt w okresie"}</div>
                   ${fmtRich(hz.totalSum, "money-kpi")}
-                  <div class="num" style="font-size:12px;color:var(--muted)">Średnio ${fmtPLN(hz.totalSum / hz.count)}/mies. • ${fmtPLN(hz.totalSum / hz.totalDays)}/dzień</div>
+                  <div class="num" style="font-size:12px;color:var(--muted)">
+                    ${hz.settledAlreadySum > 0
+                      ? `<span style="color:var(--green-text);font-weight:600">Rozliczono już: ${fmtPLN(hz.settledAlreadySum)}</span> · Zostało: ${fmtPLN(hz.totalSum - hz.settledAlreadySum)}`
+                      : `Średnio ${fmtPLN(hz.totalSum / hz.count)}/mies. · ${fmtPLN(hz.totalSum / hz.totalDays)}/dzień`}
+                  </div>
                 </div>
                 <div class="settings-box" style="padding:16px">
                   <div class="eyebrow">Suma samych rat</div>
@@ -2509,12 +2920,16 @@
                 </div>
               </div>
 
-              <div class="num" style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px">
-                <span>Raty: <strong style="color:var(--text)">${instPct}%</strong></span>
-                <span>Opłaty i subskrypcje: <strong style="color:var(--text)">${opsPct}%</strong></span>
+              <div class="num" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--muted);margin-bottom:6px">
+                <span>Raty: <strong style="color:var(--text)">${instPct}%</strong> · Opłaty: <strong style="color:var(--text)">${opsPct}%</strong></span>
+                <span style="display:inline-flex;gap:10px">
+                  <span style="display:inline-flex;align-items:center;gap:4px"><span class="dot" style="background:#30D158"></span>Rozliczone</span>
+                  <span style="display:inline-flex;align-items:center;gap:4px"><span class="dot" style="background:#FF9F0A"></span>Raty do spłaty</span>
+                  <span style="display:inline-flex;align-items:center;gap:4px"><span class="dot" style="background:var(--blue)"></span>Opłaty</span>
+                </span>
               </div>
               <div class="progress-track" style="margin-bottom:18px">
-                <div class="progress-seg" style="width:${instPct}%;background:var(--amber)"></div>
+                <div class="progress-seg" style="width:${instPct}%;background:#FF9F0A"></div>
                 <div class="progress-seg" style="width:${opsPct}%;background:var(--blue)"></div>
               </div>
 
@@ -2536,7 +2951,7 @@
                         <div class="w-row" data-edit-id="${b.item.id}">
                           <div class="w-main">
                             <div class="w-title">${esc(b.item.name)}</div>
-                            <div class="w-sub num">${b.count} × ${fmtPLN(b.item.amount)} • ${esc(b.item.category)}</div>
+                            <div class="w-sub num">${b.count} × ${fmtPLN(b.item.amount)} · ${esc(b.item.category)}</div>
                           </div>
                           ${fmtRich(b.sum, "money-row")}
                         </div>
@@ -2554,8 +2969,8 @@
                   ? `<div class="empty-box" style="padding:24px"><div>Brak wydatków do podziału na kategorie.</div></div>`
                   : `<div style="display:flex;flex-direction:column;gap:16px;align-items:center">
                       <div class="donut-wrap">
-                        <svg width="176" height="176" viewBox="0 0 176 176">
-                          <circle cx="88" cy="88" r="${R}" fill="none" stroke="var(--surface)" stroke-width="18"/>
+                        <svg width="170" height="170" viewBox="0 0 170 170">
+                          <circle cx="85" cy="85" r="${R}" fill="none" stroke="var(--surface)" stroke-width="18"/>
                           ${donutArcs}
                         </svg>
                         <div class="donut-center">
@@ -2600,13 +3015,13 @@
                       ${simItems.map((it) => {
                         const cat = resolveCategory(it.category);
                         return `
-                          <div class="w-row" data-edit-id="${it.id}" style="${it.active ? "" : "opacity:0.48"}">
+                          <div class="w-row" data-edit-id="${it.id}" style="${!it.paused ? "" : "opacity:0.48"}">
                             <span class="squircle ${cat.cls}">${SVG[cat.icon]}</span>
                             <div class="w-main">
                               <div class="w-title">${esc(it.name)}</div>
-                              <div class="w-sub num">${it.type === "yearly" ? "Opłata roczna" : "Co miesiąc"} • ${fmtPLN(it.amount)}</div>
+                              <div class="w-sub num">${it.type === "yearly" ? "Opłata roczna" : "Co miesiąc"} · ${fmtPLN(it.amount)}</div>
                             </div>
-                            <button type="button" class="ios-switch ${it.active ? "on" : ""}" data-sim-toggle="${it.id}" aria-label="Wstrzymaj"></button>
+                            <button type="button" class="ios-switch ${!it.paused ? "on" : ""}" data-sim-toggle="${it.id}" aria-label="Wstrzymaj"></button>
                           </div>
                         `;
                       }).join("")}
@@ -2619,7 +3034,7 @@
       }
 
       /* ======================================================================
-         8. VIEW 4: SALDO (AUDITED RUNWAY ENGINE + STOCKS SVG + SIM TABLE)
+         8. VIEW 4: SALDO (RUNWAY & PROJECTION)
          ====================================================================== */
       function renderSaldoView() {
         const startBal = round2(state.data.balance || 0);
@@ -2627,10 +3042,6 @@
         const hide = Boolean(state.data.hideBalance);
         const mask = (v) => (hide ? "•••• zł" : fmtPLN(v));
 
-        // AUDITED RUNWAY MATH:
-        // Month 0 (TODAY_YM): deduct ONLY remaining unsettled obligations (`st.due`),
-        // because already paid bills & past auto-installments have ALREADY left the bank balance!
-        // Months +1..+11: add `monthlyIncome` and deduct full planned monthly obligations (`st.total`).
         const rows = [];
         let running = startBal;
         let coveredFullMonths = 0;
@@ -2642,26 +3053,19 @@
           const st = getMonthSummary(p.year, p.monthIdx);
           const incomeAdded = k === 0 ? 0 : monthlyIn;
           const outflow = k === 0 ? st.due : st.total;
-          const startOfPeriod = running;
-          const endBalance = round2(startOfPeriod + incomeAdded - outflow);
+          const endBalance = round2(running + incomeAdded - outflow);
 
           if (deficitYM === null) {
-            if (endBalance >= 0) {
-              coveredFullMonths++;
-            } else {
-              deficitYM = ym;
-            }
+            if (endBalance >= 0) coveredFullMonths++;
+            else deficitYM = ym;
           }
 
           rows.push({
-            k,
-            ym,
+            k, ym,
             label: `${MONTHS_SHORT[p.monthIdx]} ${String(p.year).slice(2)}`,
             full: fmtMonthYear(ym),
-            startOfPeriod,
             incomeAdded,
             outflow,
-            settledAlready: k === 0 ? st.settled : 0,
             after: endBalance
           });
           running = endBalance;
@@ -2683,7 +3087,6 @@
           runwayDesc = `Saldo spadłoby poniżej 0 zł w miesiącu: ${fmtMonthYear(deficitYM)}.`;
         }
 
-        // Apple Stocks 12M Projection SVG (Zero-Division Safe!)
         const vals = rows.map((r) => r.after);
         const maxV = Math.max(500, startBal, ...vals);
         const minV = Math.min(0, ...vals);
@@ -2699,11 +3102,11 @@
         const areaD = `${lineD} L${pts[11].x.toFixed(1)},${zeroY.toFixed(1)} L${pts[0].x.toFixed(1)},${zeroY.toFixed(1)} Z`;
 
         const dotsSvg = pts.map((p) => {
-          const tip = `${p.r.full}|Koniec mies.: ${mask(p.r.after)} (Wydatki: -${mask(p.r.outflow)}${p.r.incomeAdded > 0 ? ", Wpływ: +" + mask(p.r.incomeAdded) : ""})`;
+          const tip = `${p.r.full}|Koniec mies.: ${mask(p.r.after)} (Do zapłaty: -${mask(p.r.outflow)}${p.r.incomeAdded > 0 ? ", Wpływ: +" + mask(p.r.incomeAdded) : ""})`;
           return `
             <g class="svg-hit" data-tip="${esc(tip)}">
               <circle cx="${p.x}" cy="${p.y}" r="11" fill="transparent"/>
-              <circle cx="${p.x}" cy="${p.y}" r="4.3" fill="${p.r.after >= 0 ? "var(--green)" : "var(--red)"}" stroke="var(--card)" stroke-width="2"/>
+              <circle cx="${p.x}" cy="${p.y}" r="4.3" fill="${p.r.after >= 0 ? "#30D158" : "var(--red)"}" stroke="var(--card)" stroke-width="2"/>
               <text x="${p.x}" y="${H - 8}" text-anchor="middle" fill="var(--muted)" font-size="10.5">${p.r.label}</text>
             </g>
           `;
@@ -2738,7 +3141,7 @@
 
               <section class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px">
                 <div>
-                  <div class="eyebrow">Runway • Na ile miesięcy opłat wystarczy saldo</div>
+                  <div class="eyebrow">Runway · Na ile miesięcy opłat wystarczy saldo</div>
                   <div class="num" style="font-size:22px;font-weight:700;color:${runwayColor}">${runwayHeadline}</div>
                   <div style="font-size:13px;color:var(--muted);margin-top:4px">${runwayDesc}</div>
                 </div>
@@ -2763,14 +3166,14 @@
                 <svg width="740" height="196" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
                   <defs>
                     <linearGradient id="balGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stop-color="#28CD41" stop-opacity="0.24"/>
-                      <stop offset="100%" stop-color="#28CD41" stop-opacity="0.02"/>
+                      <stop offset="0%" stop-color="#30D158" stop-opacity="0.24"/>
+                      <stop offset="100%" stop-color="#30D158" stop-opacity="0.02"/>
                     </linearGradient>
                   </defs>
                   <line x1="${pL}" y1="${zeroY}" x2="${W - pR}" y2="${zeroY}" stroke="var(--red)" stroke-width="1.3" stroke-dasharray="5 4"/>
                   <text x="${pL - 6}" y="${zeroY + 4}" text-anchor="end" fill="var(--muted)" font-size="10.5">0 zł</text>
                   <path d="${areaD}" fill="url(#balGrad)"/>
-                  <path d="${lineD}" fill="none" stroke="var(--green)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="${lineD}" fill="none" stroke="#30D158" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
                   ${dotsSvg}
                 </svg>
               </div>
@@ -2794,7 +3197,7 @@
                     ${rows.map((r) => `
                       <tr>
                         <td style="font-weight:600">${r.full}${r.k === 0 ? ` <span class="badge b-blue">Bieżący</span>` : ""}</td>
-                        <td style="color:var(--muted)">${r.incomeAdded > 0 ? "+" + mask(r.incomeAdded) : "—"}</td>
+                        <td style="color:var(--muted)">${r.incomeAdded > 0 ? "+" + mask(r.incomeAdded) : "-"}</td>
                         <td>-${mask(r.outflow)}</td>
                         <td style="text-align:right;font-weight:700;color:${r.after >= 0 ? "var(--green-text)" : "var(--red-text)"}">${mask(r.after)}</td>
                       </tr>
@@ -2814,7 +3217,7 @@
                         <div class="w-row" style="cursor:default">
                           <div class="w-main">
                             <div class="w-title num">${mask(h.amount)}</div>
-                            <div class="w-sub num">${esc(h.date)}${h.note ? " • " + esc(h.note) : ""}</div>
+                            <div class="w-sub num">${esc(h.date)}${h.note ? " · " + esc(h.note) : ""}</div>
                           </div>
                           <button type="button" class="btn-icon" data-del-hist="${esc(h.id)}" style="width:30px;height:30px" title="Usuń wpis">${SVG.trash}</button>
                         </div>
@@ -2828,7 +3231,7 @@
       }
 
       /* ======================================================================
-         9. SLIDING CAPSULE, FLOATING TOOLTIP, TOASTS & SPOTLIGHT (⌘K)
+         9. SLIDING CAPSULE, TOOLTIPS, TOASTS & RENDER ORCHESTRATION
          ====================================================================== */
       function updateSlidingCapsule() {
         const nav = document.getElementById("desktopSegNav");
@@ -2841,6 +3244,32 @@
         }
         slider.style.width = `${activeBtn.offsetWidth}px`;
         slider.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
+      }
+
+      function updateSyncIndicators() {
+        const hasSync = Boolean(state.sync.token && state.sync.gistId && state.sync.pass);
+        const topBadge = document.getElementById("topSyncBadge");
+        const topDot = document.getElementById("topSyncDot");
+        const topTxt = document.getElementById("topSyncText");
+        const pill = document.getElementById("syncStatusPill");
+
+        topBadge.classList.toggle("hidden", !hasSync);
+        if (state.syncState === "syncing") {
+          topDot.style.background = "var(--amber)";
+          topTxt.textContent = "Sync...";
+          if (pill) { pill.className = "badge b-amber num"; pill.textContent = "Synchronizacja..."; }
+        } else if (state.syncState === "err") {
+          topDot.style.background = "var(--red)";
+          topTxt.textContent = "Błąd sync";
+          if (pill) { pill.className = "badge b-red num"; pill.textContent = "Błąd połączenia"; }
+        } else if (hasSync) {
+          topDot.style.background = "#30D158";
+          topTxt.textContent = "Chmura OK";
+          if (pill) { pill.className = "badge b-green num"; pill.textContent = "Połączono AES-256"; }
+        } else if (pill) {
+          pill.className = "badge b-muted num";
+          pill.textContent = "Niepołączono";
+        }
       }
 
       function showToast(msg, undoFn = null) {
@@ -2866,14 +3295,14 @@
           el.addEventListener("mouseenter", (ev) => {
             const [head, body] = String(el.dataset.tip || "").split("|");
             tooltip.innerHTML = body
-              ? `<div style="font-weight:700;margin-bottom:2px">${esc(head)}</div><div style="opacity:0.86">${esc(body)}</div>`
+              ? `<div style="font-weight:700;margin-bottom:2px">${esc(head)}</div><div style="opacity:0.88">${esc(body)}</div>`
               : `<div style="font-weight:700">${esc(head)}</div>`;
             tooltip.style.left = `${ev.clientX}px`;
             tooltip.style.top = `${ev.clientY}px`;
             tooltip.classList.add("visible");
           });
           el.addEventListener("mousemove", (ev) => {
-            const x = Math.min(window.innerWidth - 110, Math.max(110, ev.clientX));
+            const x = Math.min(window.innerWidth - 130, Math.max(130, ev.clientX));
             tooltip.style.left = `${x}px`;
             tooltip.style.top = `${ev.clientY}px`;
           });
@@ -2900,6 +3329,7 @@
       function render() {
         document.getElementById("chartTooltip").classList.remove("visible");
         syncNavTabs();
+        updateSyncIndicators();
         const stage = document.getElementById("appStage");
 
         if (state.view === "oplaty") stage.innerHTML = renderOplatyView();
@@ -2931,6 +3361,10 @@
         const jumpToday = document.getElementById("btnJumpToday");
         if (jumpToday) jumpToday.onclick = () => {
           state.year = TODAY_Y; state.monthIdx = TODAY_M; state.selectedDay = null; render();
+        };
+        const ratyBackToday = document.getElementById("btnRatyBackToday");
+        if (ratyBackToday) ratyBackToday.onclick = () => {
+          state.year = TODAY_Y; state.monthIdx = TODAY_M; render();
         };
 
         stage.querySelectorAll("[data-ofilter]").forEach((b) => {
@@ -2974,7 +3408,7 @@
             const key = btn.dataset.togglePaid;
             const was = btn.dataset.was === "1";
             state.data.paidMap[key] = !was;
-            saveData();
+            saveState(true);
             render();
           };
         });
@@ -3007,11 +3441,11 @@
             const idx = state.data.items.findIndex((x) => x.id === btn.dataset.quickDel);
             if (idx < 0) return;
             const [removed] = state.data.items.splice(idx, 1);
-            saveData();
+            saveState(true);
             render();
             showToast(`Usunięto: ${removed.name}`, () => {
               state.data.items.splice(idx, 0, removed);
-              saveData();
+              saveState(true);
               render();
             });
           };
@@ -3020,8 +3454,8 @@
         stage.querySelectorAll("[data-hmode]").forEach((b) => {
           b.onclick = () => { state.horizonMode = b.dataset.hmode; render(); };
         });
-        stage.querySelectorAll("[data-hoff]").forEach((b) => {
-          b.onclick = () => { state.horizonOffset = Number(b.dataset.hoff); render(); };
+        stage.querySelectorAll("[data-hstart]").forEach((b) => {
+          b.onclick = () => { state.horizonStartMode = b.dataset.hstart; render(); };
         });
         const prevY = document.getElementById("btnPrevY");
         if (prevY) prevY.onclick = () => { state.analizaYear--; render(); };
@@ -3033,8 +3467,8 @@
             e.stopPropagation();
             const it = state.data.items.find((x) => x.id === sw.dataset.simToggle);
             if (!it) return;
-            it.active = !it.active;
-            saveData();
+            it.paused = !it.paused;
+            saveState(true);
             render();
           };
         });
@@ -3042,7 +3476,7 @@
         const btnHide = document.getElementById("btnToggleHideBal");
         if (btnHide) btnHide.onclick = () => {
           state.data.hideBalance = !state.data.hideBalance;
-          saveData();
+          saveState(true);
           render();
         };
         const btnOpenBal = document.getElementById("btnOpenBalEdit");
@@ -3055,20 +3489,20 @@
         const inpInc = document.getElementById("inpMonthlyIncome");
         if (inpInc) inpInc.onchange = (e) => {
           state.data.monthlyIncome = round2(Math.max(0, Number(e.target.value) || 0));
-          saveData();
+          saveState(true);
           render();
         };
         stage.querySelectorAll("[data-del-hist]").forEach((b) => {
           b.onclick = () => {
             state.data.balanceHistory = (state.data.balanceHistory || []).filter((h) => String(h.id) !== String(b.dataset.delHist));
-            saveData();
+            saveState(true);
             render();
           };
         });
       }
 
       /* ======================================================================
-         10. MODALS, APPLE .ICS / .CSV EXPORTS & AES-256 GIST SYNC
+         10. ITEM MODAL + LIVE INTEREST CALCULATOR + APPLE EXPORTS & GIST SYNC
          ====================================================================== */
       const itemModal = document.getElementById("itemModal");
       const settingsModal = document.getElementById("settingsModal");
@@ -3078,7 +3512,7 @@
       function getComputedModalInstallmentAmount() {
         const rawAmt = Number(document.getElementById("fAmount").value) || 0;
         const tot = Math.max(1, parseInt(document.getElementById("fInstTotal").value, 10) || 1);
-        if (state.formType === "installment" && state.instAmountMode === "total") {
+        if (state.formType === "rat" && state.instAmountMode === "total") {
           return round2(rawAmt / tot);
         }
         return round2(rawAmt);
@@ -3089,17 +3523,18 @@
         document.querySelectorAll("#typeSegRow .seg-opt").forEach((b) => b.classList.toggle("active", b.dataset.ftype === t));
         document.querySelectorAll("#instAmountModeRow .seg-opt").forEach((b) => b.classList.toggle("active", b.dataset.imode === state.instAmountMode));
 
-        const isInst = t === "installment";
-        const isOne = t === "onetime";
+        const isInst = t === "rat";
+        const isOne = t === "once";
         document.getElementById("wrapInstMode").style.display = isInst ? "" : "none";
         document.getElementById("wrapInstTotal").style.display = isInst ? "" : "none";
         document.getElementById("wrapInstBefore").style.display = isInst ? "" : "none";
+        document.getElementById("wrapBasePrice").style.display = isInst ? "" : "none";
         document.getElementById("wrapAutoToggle").style.display = isInst ? "none" : "";
         document.getElementById("wrapEndMonth").style.display = (isInst || isOne) ? "none" : "";
         document.getElementById("swFormAuto").classList.toggle("on", state.formAuto);
 
         if (isInst) {
-          document.getElementById("lblAmount").textContent = state.instAmountMode === "total" ? "Całkowita kwota zakupu (zł)" : "Kwota pojedynczej raty (zł)";
+          document.getElementById("lblAmount").textContent = state.instAmountMode === "total" ? "Suma wszystkich rat (zł)" : "Kwota pojedynczej raty (zł)";
         } else if (t === "yearly") {
           document.getElementById("lblAmount").textContent = "Kwota roczna (zł)";
         } else {
@@ -3111,7 +3546,7 @@
       function updateFormPreview() {
         const box = document.getElementById("liveFormPreview");
         const singleAmt = getComputedModalInstallmentAmount();
-        const day = clampDay(document.getElementById("fDay").value, state.year, state.monthIdx);
+        const day = safeDay(state.year, state.monthIdx, document.getElementById("fDay").value);
         const startM = document.getElementById("fStart").value || TODAY_YM;
         const endM = document.getElementById("fEnd").value || "";
 
@@ -3119,17 +3554,34 @@
           box.textContent = "Wpisz kwotę, aby zobaczyć podgląd harmonogramu na żywo.";
           return;
         }
-        if (state.formType === "installment") {
+        if (state.formType === "rat") {
           const tot = Math.max(1, parseInt(document.getElementById("fInstTotal").value, 10) || 1);
           const bef = Math.max(0, Math.min(tot - 1, parseInt(document.getElementById("fInstBefore").value, 10) || 0));
-          const meta = getInstallmentMeta({ amount: singleAmt, day, startMonth: startM, totalInstallments: tot, paidBefore: bef });
-          box.innerHTML = `Rata: <strong>${fmtPLN(singleAmt)} / mies.</strong> • Postęp na dziś: <strong>${meta.paidCount} z ${meta.total} (${meta.pct}%)</strong><br/>Ostatnia rata: <strong>${fmtMonthYear(meta.endYM)}</strong> • Pozostało do spłaty: <strong>${fmtPLN(meta.remPLN)}</strong>`;
+          const basePrice = round2(Math.max(0, Number(document.getElementById("fBasePrice").value) || 0));
+          const meta = getInstallmentMeta({ id: state.editingId || "_preview", amount: singleAmt, day, start: startM, totalInst: tot, paidBefore: bef, basePrice });
+
+          let interestLine = "";
+          if (basePrice > 0) {
+            const capitalMonthly = round2(basePrice / tot);
+            if (meta.totalInterest > 0.01) {
+              interestLine = `<br/><span style="color:var(--amber-text);font-weight:600">Całkowity koszt odsetek / dopłaty: +${fmtPLN(meta.totalInterest)} (+${meta.interestPct.toFixed(1).replace(".", ",")}%)</span>`
+                + `<br/>Koszt odsetek miesięcznie: <strong style="color:var(--text)">${fmtPLN(meta.monthlyInterest)} / mies.</strong> (kapitał: ${fmtPLN(capitalMonthly)} + odsetki: ${fmtPLN(meta.monthlyInterest)})`;
+            } else if (Math.abs(meta.totalInterest) <= 0.01) {
+              interestLine = `<br/><span class="badge b-green" style="margin-top:4px">Raty 0% · Brak odsetek (0,00 zł)</span>`;
+            } else {
+              interestLine = `<br/><span style="color:var(--green-text);font-weight:600">Rabat poniżej ceny bazowej: -${fmtPLN(Math.abs(meta.totalInterest))}</span>`;
+            }
+          }
+
+          box.innerHTML = `Pojedyncza rata: <strong style="color:var(--text)">${fmtPLN(singleAmt)} / mies.</strong> · Suma wszystkich rat (${tot} × rata): <strong style="color:var(--text)">${fmtPLN(meta.totalPLN)}</strong>`
+            + `<br/>Spłacono na dziś: <strong style="color:var(--text)">${meta.paidCount} z ${meta.totalInst} (${meta.pct}%)</strong> · Ostatnia rata: <strong style="color:var(--text)">${fmtMonthYear(meta.endYM)}</strong> · Pozostało: <strong style="color:var(--text)">${fmtPLN(meta.remPLN)}</strong>`
+            + interestLine;
         } else if (state.formType === "yearly") {
-          box.innerHTML = `Opłata roczna: <strong>${fmtPLN(singleAmt)}</strong> raz w roku (odpowiednik ${fmtPLN(singleAmt / 12)}/mies.)${endM ? ` • aktywna do ${fmtMonthYear(endM)}` : ""}`;
-        } else if (state.formType === "onetime") {
-          box.innerHTML = `Wydatek jednorazowy w miesiącu <strong>${fmtMonthYear(startM)}</strong>: <strong>${fmtPLN(singleAmt)}</strong>`;
+          box.innerHTML = `Opłata roczna: <strong style="color:var(--text)">${fmtPLN(singleAmt)}</strong> raz w roku (odpowiednik ${fmtPLN(singleAmt / 12)}/mies.)${endM ? ` · aktywna do ${fmtMonthYear(endM)}` : ""}`;
+        } else if (state.formType === "once") {
+          box.innerHTML = `Wydatek jednorazowy w miesiącu <strong style="color:var(--text)">${fmtMonthYear(startM)}</strong>: <strong style="color:var(--text)">${fmtPLN(singleAmt)}</strong>`;
         } else {
-          box.innerHTML = `Subskrypcja: <strong>${fmtPLN(singleAmt)} / mies.</strong> (${fmtPLN(singleAmt * 12)} rocznie)${endM ? ` • zakończenie po ${fmtMonthYear(endM)}` : ""}`;
+          box.innerHTML = `Subskrypcja: <strong style="color:var(--text)">${fmtPLN(singleAmt)} / mies.</strong> (${fmtPLN(singleAmt * 12)} rocznie)${endM ? ` · zakończenie po ${fmtMonthYear(endM)}` : ""}`;
         }
       }
 
@@ -3150,31 +3602,32 @@
           document.getElementById("fName").value = it.name;
           document.getElementById("fAmount").value = it.amount;
           document.getElementById("fDay").value = it.day;
-          document.getElementById("fStart").value = it.startMonth;
-          document.getElementById("fEnd").value = it.endMonth || "";
-          catSel.value = resolveCategory(it.category).id;
-          document.getElementById("fInstTotal").value = it.totalInstallments || 10;
+          document.getElementById("fStart").value = it.start;
+          document.getElementById("fEnd").value = it.end || "";
+          catSel.value = resolveCategory(it.category, it.type).id;
+          document.getElementById("fInstTotal").value = it.totalInst || 10;
           document.getElementById("fInstBefore").value = it.paidBefore || 0;
+          document.getElementById("fBasePrice").value = it.basePrice > 0 ? it.basePrice : "";
         } else {
           document.getElementById("itemModalTitle").textContent = "Nowy wydatek";
           document.getElementById("btnDeleteItem").style.display = "none";
-          state.formType = presetType || (state.view === "raty" ? "installment" : "subscription");
+          state.formType = presetType || (state.view === "raty" ? "rat" : "sub");
           state.formAuto = false;
           document.getElementById("fName").value = "";
           document.getElementById("fAmount").value = "";
           document.getElementById("fDay").value = state.selectedDay || TODAY_D;
           document.getElementById("fStart").value = toYM(state.year, state.monthIdx);
           document.getElementById("fEnd").value = "";
-          catSel.value = state.formType === "installment" ? "Sprzęt i raty" : "Subskrypcje i chmura";
+          catSel.value = state.formType === "rat" ? "Sprzęt i raty" : "Subskrypcje i chmura";
           document.getElementById("fInstTotal").value = 10;
           document.getElementById("fInstBefore").value = 0;
+          document.getElementById("fBasePrice").value = "";
         }
         updateFormFields();
         itemModal.classList.add("open");
         setTimeout(() => document.getElementById("fName").focus(), 60);
       }
 
-      /* Apple Calendar (.ics) Export for manual due bills with 09:00 1-day-prior alarm */
       function exportAppleCalendarIcs() {
         const sum = getMonthSummary(state.year, state.monthIdx);
         const manualItems = sum.list.filter((o) => !o.isAutoType);
@@ -3204,15 +3657,7 @@
           ].join("\r\n");
         }).join("\r\n");
 
-        const ics = [
-          "BEGIN:VCALENDAR",
-          "VERSION:2.0",
-          "PRODID:-//Wydatki Apple HIG//PL",
-          "CALSCALE:GREGORIAN",
-          events,
-          "END:VCALENDAR"
-        ].join("\r\n");
-
+        const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Wydatki Apple HIG//PL", "CALSCALE:GREGORIAN", events, "END:VCALENDAR"].join("\r\n");
         const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
@@ -3221,19 +3666,19 @@
         showToast("Pobrano plik .ics dla Kalendarza Apple");
       }
 
-      /* Apple Numbers (.csv) Export with UTF-8 BOM & semicolon separator */
       function exportAppleNumbersCsv() {
-        const header = ["Nazwa", "Typ", "Kategoria", "Kwota PLN", "Dzien platnosci", "Start", "Koniec", "Liczba rat", "Auto"];
+        const header = ["Nazwa", "Typ", "Kategoria", "Kwota PLN", "Cena bazowa PLN", "Dzien platnosci", "Start", "Koniec", "Liczba rat", "Auto"];
         const rows = state.data.items.map((it) => [
           `"${String(it.name).replace(/"/g, '""')}"`,
           it.type,
           `"${it.category}"`,
           it.amount.toFixed(2).replace(".", ","),
+          it.basePrice ? it.basePrice.toFixed(2).replace(".", ",") : "",
           it.day,
-          it.startMonth,
-          it.endMonth || "",
-          it.totalInstallments || "",
-          it.autoPay || it.type === "installment" ? "TAK" : "NIE"
+          it.start,
+          it.end || "",
+          it.totalInst || "",
+          it.autoPay || it.type === "rat" ? "TAK" : "NIE"
         ].join(";"));
 
         const csvContent = "\uFEFF" + [header.join(";"), ...rows].join("\r\n");
@@ -3243,6 +3688,128 @@
         a.download = `wydatki-numbers-${TODAY_YM}.csv`;
         a.click();
         showToast("Pobrano arkusz .csv (Apple Numbers)");
+      }
+
+      /* Web Crypto AES-GCM 256-bit (PBKDF2 100 000 iterations) */
+      async function deriveKey(pass, salt) {
+        const keyMat = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
+        return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: 100000, hash: "SHA-256" }, keyMat, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+      }
+      const u8ToB64 = (u8) => btoa(String.fromCharCode(...u8));
+      const b64ToU8 = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+
+      async function pushToGist(silent = false) {
+        const token = (document.getElementById("inpGistToken")?.value || state.sync.token).trim();
+        const pass = document.getElementById("inpGistPass")?.value || state.sync.pass;
+        const gistId = (document.getElementById("inpGistId")?.value || state.sync.gistId).trim();
+
+        if (!token || !pass) {
+          if (!silent) showToast("Podaj GitHub Token oraz Hasło szyfrujące");
+          return;
+        }
+        // Anti-Wipe Guardrail: never overwrite existing cloud vault with untouched demo data during auto-push
+        if (silent && state.data.isDemo && gistId) {
+          return pullFromGist(true);
+        }
+
+        state.sync.token = token;
+        state.sync.pass = state.sync.autoSync ? pass : "";
+        state.sync.gistId = gistId;
+        saveSyncConfig();
+
+        state.syncState = "syncing";
+        updateSyncIndicators();
+
+        try {
+          state.data.isDemo = false;
+          state.data.updatedAt = Date.now();
+          const salt = crypto.getRandomValues(new Uint8Array(16));
+          const iv = crypto.getRandomValues(new Uint8Array(12));
+          const key = await deriveKey(pass, salt);
+          const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(JSON.stringify(state.data)));
+          const payload = JSON.stringify({ alg: "AES-GCM-256", iter: 100000, salt: u8ToB64(salt), iv: u8ToB64(iv), ct: u8ToB64(new Uint8Array(ct)) });
+
+          const res = await fetch(gistId ? `https://api.github.com/gists/${gistId}` : "https://api.github.com/gists", {
+            method: gistId ? "PATCH" : "POST",
+            headers: { "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github+json", "Content-Type": "application/json" },
+            body: JSON.stringify({ description: "Wydatki AES-GCM-256 Vault", public: false, files: { "wydatki.aes.json": { content: payload } } })
+          });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const out = await res.json();
+          if (out.id) {
+            state.sync.gistId = out.id;
+            const idInp = document.getElementById("inpGistId");
+            if (idInp) idInp.value = out.id;
+            saveSyncConfig();
+          }
+          saveState(false);
+          state.syncState = "ok";
+          updateSyncIndicators();
+          if (!silent) showToast("Zaszyfrowano i zapisano w chmurze Gist");
+        } catch (_) {
+          state.syncState = "err";
+          updateSyncIndicators();
+          if (!silent) showToast("Błąd wysyłania do Gist · sprawdź Token");
+        }
+      }
+
+      async function pullFromGist(silent = false) {
+        const token = (document.getElementById("inpGistToken")?.value || state.sync.token).trim();
+        const pass = document.getElementById("inpGistPass")?.value || state.sync.pass;
+        const gistId = (document.getElementById("inpGistId")?.value || state.sync.gistId).trim();
+
+        if (!token || !pass || !gistId) {
+          if (!silent) showToast("Podaj Token, Hasło szyfrujące oraz Gist ID");
+          return;
+        }
+
+        state.sync.token = token;
+        state.sync.pass = state.sync.autoSync ? pass : "";
+        state.sync.gistId = gistId;
+        saveSyncConfig();
+
+        state.syncState = "syncing";
+        updateSyncIndicators();
+
+        try {
+          const res = await fetch(`https://api.github.com/gists/${gistId}?t=${Date.now()}`, {
+            cache: "no-store",
+            headers: { "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github+json" }
+          });
+          if (!res.ok) throw new Error("HTTP");
+          const gist = await res.json();
+          const file = gist.files && (gist.files["wydatki.aes.json"] || Object.values(gist.files)[0]);
+          if (!file) throw new Error("Brak pliku");
+
+          const env = JSON.parse(file.content);
+          const key = await deriveKey(pass, b64ToU8(env.salt));
+          const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64ToU8(env.iv) }, key, b64ToU8(env.ct));
+          const parsed = JSON.parse(new TextDecoder().decode(plain));
+          const norm = normalizeVaultObject(parsed);
+          if (!norm) throw new Error("Format");
+
+          // If silent pull and local has newer real edits, don't overwrite newer local state
+          if (silent && !state.data.isDemo && (state.data.updatedAt || 0) > (norm.updatedAt || 0)) {
+            state.syncState = "ok";
+            updateSyncIndicators();
+            return;
+          }
+
+          norm.isDemo = false;
+          state.data = norm;
+          // CRITICAL FOR iOS PWA: Persist immediately to localStorage AND IndexedDB BEFORE rendering!
+          saveState(false);
+          state.syncState = "ok";
+          render();
+          if (!silent) {
+            settingsModal.classList.remove("open");
+            showToast("Pobrano i trwale zapisano dane z chmury");
+          }
+        } catch (_) {
+          state.syncState = "err";
+          updateSyncIndicators();
+          if (!silent) showToast("Błąd odszyfrowania · sprawdź Hasło lub Gist ID");
+        }
       }
 
       /* Spotlight Palette (⌘K / /) */
@@ -3257,9 +3824,10 @@
         const q = query.trim().toLowerCase();
         const actions = [
           { label: "Dodaj nowy wydatek", meta: "Skrót N", run: () => openItemModal(null) },
-          { label: "Dodaj nową ratę", meta: "Tracker Rat", run: () => openItemModal(null, "installment") },
-          { label: state.data.showBalance ? "Otwórz zakładkę Saldo" : "Włącz i otwórz zakładkę Saldo", meta: "Runway i stan konta", run: () => { state.data.showBalance = true; state.view = "saldo"; saveData(); render(); } },
+          { label: "Dodaj nową ratę (z kalkulatorem odsetek)", meta: "Tracker Rat", run: () => openItemModal(null, "rat") },
+          { label: state.data.showBalance ? "Otwórz zakładkę Saldo" : "Włącz i otwórz zakładkę Saldo", meta: "Runway i stan konta", run: () => { state.data.showBalance = true; state.view = "saldo"; saveState(true); render(); } },
           { label: `Przełącz motyw na ${state.theme === "light" ? "Midnight Dark" : "Studio Light"}`, meta: "Wygląd", run: () => applyTheme(state.theme === "light" ? "dark" : "light") },
+          { label: "Odśwież aplikację do najnowszej wersji (zachowaj dane)", meta: "Aktualizacja PWA", run: forceUpdateApplication },
           { label: "Eksportuj przypomnienia do Kalendarza Apple (.ics)", meta: `${MONTHS_NOM[state.monthIdx]} ${state.year}`, run: exportAppleCalendarIcs },
           { label: "Eksportuj tabelę do Apple Numbers (.csv)", meta: "UTF-8 BOM", run: exportAppleNumbersCsv }
         ].filter((a) => !q || a.label.toLowerCase().includes(q) || a.meta.toLowerCase().includes(q));
@@ -3272,7 +3840,7 @@
           html += `<button type="button" class="spot-item" data-spot-act="${idx}"><span style="font-weight:600">${esc(a.label)}</span><span style="font-size:12px;color:var(--muted)">${esc(a.meta)}</span></button>`;
         });
         matchedItems.forEach((it) => {
-          html += `<button type="button" class="spot-item" data-spot-item="${it.id}"><span><strong>${esc(it.name)}</strong> <span style="color:var(--muted);font-size:12px">• ${esc(it.category)}</span></span><span class="num" style="font-weight:600">${fmtPLN(it.amount)}</span></button>`;
+          html += `<button type="button" class="spot-item" data-spot-item="${it.id}"><span><strong>${esc(it.name)}</strong> <span style="color:var(--muted);font-size:12px">· ${esc(it.category)}</span></span><span class="num" style="font-weight:600">${fmtPLN(it.amount)}</span></button>`;
         });
 
         listEl.innerHTML = html || `<div style="padding:18px;text-align:center;color:var(--muted);font-size:13px">Brak wyników dla „${esc(query)}”</div>`;
@@ -3291,103 +3859,51 @@
         });
       }
 
-      /* Web Crypto AES-GCM 256-bit (PBKDF2 100 000 iterations) */
-      async function deriveKey(pass, salt) {
-        const keyMat = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
-        return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: 100000, hash: "SHA-256" }, keyMat, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
-      }
-      const u8ToB64 = (u8) => btoa(String.fromCharCode(...u8));
-      const b64ToU8 = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
-
-      function copyToClipboardSafe(text) {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand("copy"); } catch (_) {}
-        ta.remove();
-      }
-
-      async function pushGistEncrypted() {
-        const token = document.getElementById("inpGistToken").value.trim();
-        const pass = document.getElementById("inpGistPass").value;
-        const gistId = document.getElementById("inpGistId").value.trim();
-        if (!token || !pass) {
-          showToast("Hasło szyfrujące oraz GitHub Token są obowiązkowe");
-          return;
-        }
-        state.gist = { token, pass, gistId };
-        localStorage.setItem(GIST_KEY, JSON.stringify(state.gist));
-
+      /* 1-Click PWA Self-Updater (Preserves all localStorage & IndexedDB data) */
+      async function forceUpdateApplication() {
+        saveState(false);
+        showToast("Pobieranie najnowszej wersji z serwera...");
         try {
-          const salt = crypto.getRandomValues(new Uint8Array(16));
-          const iv = crypto.getRandomValues(new Uint8Array(12));
-          const key = await deriveKey(pass, salt);
-          const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(JSON.stringify(state.data)));
-          const payload = JSON.stringify({ alg: "AES-GCM-256", iter: 100000, salt: u8ToB64(salt), iv: u8ToB64(iv), ct: u8ToB64(new Uint8Array(ct)) });
-
-          const res = await fetch(gistId ? `https://api.github.com/gists/${gistId}` : "https://api.github.com/gists", {
-            method: gistId ? "PATCH" : "POST",
-            headers: { "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github+json", "Content-Type": "application/json" },
-            body: JSON.stringify({ description: "Wydatki AES-GCM-256 Vault", public: false, files: { "wydatki.aes.json": { content: payload } } })
-          });
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          const out = await res.json();
-          if (out.id) {
-            state.gist.gistId = out.id;
-            document.getElementById("inpGistId").value = out.id;
-            localStorage.setItem(GIST_KEY, JSON.stringify(state.gist));
+          if ("serviceWorker" in navigator) {
+            const regs = await navigator.serviceWorker.getRegistrations();
+            for (const r of regs) await r.update();
           }
-          showToast("Zaszyfrowano (AES-256) i zapisano w GitHub Gist");
+          if (window.caches && caches.keys) {
+            const keys = await caches.keys();
+            for (const k of keys) await caches.delete(k);
+          }
+          const bustUrl = window.location.pathname + "?v=" + Date.now();
+          await fetch(bustUrl, { cache: "reload" });
+          window.location.replace(bustUrl);
         } catch (_) {
-          showToast("Błąd zapisu do Gist — sprawdź token");
-        }
-      }
-
-      async function pullGistEncrypted() {
-        const token = document.getElementById("inpGistToken").value.trim();
-        const pass = document.getElementById("inpGistPass").value;
-        const gistId = document.getElementById("inpGistId").value.trim();
-        if (!token || !pass || !gistId) {
-          showToast("Podaj Token, Hasło szyfrujące oraz Gist ID");
-          return;
-        }
-        try {
-          const res = await fetch(`https://api.github.com/gists/${gistId}`, {
-            headers: { "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github+json" }
-          });
-          if (!res.ok) throw new Error("HTTP");
-          const gist = await res.json();
-          const file = gist.files && gist.files["wydatki.aes.json"];
-          if (!file) throw new Error("Brak pliku");
-          const env = JSON.parse(file.content);
-          const key = await deriveKey(pass, b64ToU8(env.salt));
-          const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64ToU8(env.iv) }, key, b64ToU8(env.ct));
-          const parsed = JSON.parse(new TextDecoder().decode(plain));
-          if (!Array.isArray(parsed.items)) throw new Error("Format");
-          state.data = { ...state.data, ...parsed, items: parsed.items.map(normalizeItem) };
-          saveData();
-          settingsModal.classList.remove("open");
-          render();
-          showToast("Odszyfrowano i zsynchronizowano z Gist");
-        } catch (_) {
-          showToast("Błąd odszyfrowania — sprawdź hasło lub Gist ID");
+          window.location.reload();
         }
       }
 
       /* ======================================================================
-         11. BOOTSTRAP & MACOS KEYBOARD SHORTCUTS
+         11. BOOTSTRAP & EVENT LISTENERS
          ====================================================================== */
       function anyModalOpen() {
         return Boolean(document.querySelector(".modal-backdrop.open"));
       }
-
       function closeAllModals() {
         document.querySelectorAll(".modal-backdrop.open").forEach((m) => m.classList.remove("open"));
       }
 
       function init() {
-        loadAll();
+        scanAndMigrateLocalStorage();
+        recoverFromIndexedDBIfNeeded().then(() => {
+          if (state.sync.autoSync && state.sync.token && state.sync.pass && state.sync.gistId) {
+            pullFromGist(true);
+          }
+        });
+
+        document.addEventListener("visibilitychange", () => {
+          if (document.visibilityState === "visible" && state.sync.autoSync && state.sync.token && state.sync.pass && state.sync.gistId) {
+            pullFromGist(true);
+          }
+        });
+
         window.addEventListener("resize", () => requestAnimationFrame(updateSlidingCapsule));
 
         document.querySelectorAll("[data-view]").forEach((btn) => {
@@ -3397,6 +3913,8 @@
             render();
           };
         });
+
+        document.getElementById("topSyncBadge").onclick = () => document.getElementById("btnOpenSettings").click();
 
         // Spotlight
         document.getElementById("btnOpenSpotlight").onclick = openSpotlight;
@@ -3420,7 +3938,7 @@
           document.getElementById("fEnd").value = toYM(state.year, state.monthIdx);
           updateFormPreview();
         };
-        ["fAmount", "fDay", "fStart", "fEnd", "fInstTotal", "fInstBefore"].forEach((id) => {
+        ["fAmount", "fDay", "fStart", "fEnd", "fInstTotal", "fInstBefore", "fBasePrice"].forEach((id) => {
           document.getElementById(id).addEventListener("input", updateFormPreview);
         });
 
@@ -3430,23 +3948,24 @@
           const name = document.getElementById("fName").value.trim();
           const amount = getComputedModalInstallmentAmount();
           const day = Math.min(31, Math.max(1, parseInt(document.getElementById("fDay").value, 10) || 10));
-          const startMonth = document.getElementById("fStart").value || TODAY_YM;
-          const endMonth = ["subscription", "yearly"].includes(state.formType) ? (document.getElementById("fEnd").value || "") : "";
+          const start = document.getElementById("fStart").value || TODAY_YM;
+          const end = ["sub", "yearly"].includes(state.formType) ? (document.getElementById("fEnd").value || "") : "";
           const category = document.getElementById("fCat").value;
-          const totalInstallments = state.formType === "installment" ? Math.max(1, parseInt(document.getElementById("fInstTotal").value, 10) || 1) : 0;
-          const paidBefore = state.formType === "installment" ? Math.max(0, parseInt(document.getElementById("fInstBefore").value, 10) || 0) : 0;
+          const totalInst = state.formType === "rat" ? Math.max(1, parseInt(document.getElementById("fInstTotal").value, 10) || 1) : 0;
+          const paidBefore = state.formType === "rat" ? Math.max(0, parseInt(document.getElementById("fInstBefore").value, 10) || 0) : 0;
+          const basePrice = state.formType === "rat" ? round2(Math.max(0, Number(document.getElementById("fBasePrice").value) || 0)) : 0;
 
           if (!name || amount <= 0) {
             err.textContent = "Podaj nazwę oraz kwotę większą od zera.";
             err.style.display = "block";
             return;
           }
-          if (state.formType === "installment" && paidBefore >= totalInstallments) {
+          if (state.formType === "rat" && paidBefore >= totalInst) {
             err.textContent = "Liczba wcześniej spłaconych rat musi być mniejsza niż liczba wszystkich rat.";
             err.style.display = "block";
             return;
           }
-          if (endMonth && ymToIdx(endMonth) < ymToIdx(startMonth)) {
+          if (end && ymToIdx(end) < ymToIdx(start)) {
             err.textContent = "Ostatni aktywny miesiąc nie może być wcześniejszy niż miesiąc startu.";
             err.style.display = "block";
             return;
@@ -3459,12 +3978,13 @@
             category,
             amount,
             day,
-            startMonth,
-            endMonth,
-            totalInstallments,
+            start,
+            end,
+            totalInst,
             paidBefore,
-            autoPay: state.formType === "installment" ? true : state.formAuto,
-            active: true
+            basePrice,
+            autoPay: state.formType === "rat" ? true : state.formAuto,
+            paused: false
           };
 
           if (state.editingId) {
@@ -3475,7 +3995,7 @@
             state.data.items.push(payload);
             showToast(`Dodano: ${name}`);
           }
-          saveData();
+          saveState(true);
           itemModal.classList.remove("open");
           render();
         };
@@ -3484,12 +4004,12 @@
           const idx = state.data.items.findIndex((x) => x.id === state.editingId);
           if (idx < 0) return;
           const [removed] = state.data.items.splice(idx, 1);
-          saveData();
+          saveState(true);
           itemModal.classList.remove("open");
           render();
           showToast(`Usunięto: ${removed.name}`, () => {
             state.data.items.splice(idx, 0, removed);
-            saveData();
+            saveState(true);
             render();
           });
         };
@@ -3499,19 +4019,25 @@
           document.getElementById("swShowSaldoTab").classList.toggle("on", state.data.showBalance);
           document.getElementById("saldoQuickJumpRow").style.display = state.data.showBalance ? "flex" : "none";
           document.querySelectorAll("#themeSegRow .seg-opt").forEach((b) => b.classList.toggle("active", b.dataset.themeOpt === state.theme));
-          document.getElementById("inpGistToken").value = state.gist.token;
-          document.getElementById("inpGistPass").value = state.gist.pass;
-          document.getElementById("inpGistId").value = state.gist.gistId;
+          document.getElementById("inpGistToken").value = state.sync.token;
+          document.getElementById("inpGistPass").value = state.sync.pass;
+          document.getElementById("inpGistId").value = state.sync.gistId;
+          document.getElementById("swAutoSync").classList.toggle("on", state.sync.autoSync);
+          document.getElementById("copyStateOutputWrap").style.display = "none";
+          document.getElementById("pairKeyOutputWrap").style.display = "none";
+          updateSyncIndicators();
           settingsModal.classList.add("open");
         };
         document.getElementById("btnCloseSettings").onclick = () => settingsModal.classList.remove("open");
         settingsModal.onclick = (e) => { if (e.target === settingsModal) settingsModal.classList.remove("open"); };
 
+        document.getElementById("btnForceUpdateApp").onclick = forceUpdateApplication;
+
         document.getElementById("swShowSaldoTab").onclick = (e) => {
           state.data.showBalance = !state.data.showBalance;
           e.currentTarget.classList.toggle("on", state.data.showBalance);
           document.getElementById("saldoQuickJumpRow").style.display = state.data.showBalance ? "flex" : "none";
-          saveData();
+          saveState(true);
           render();
           showToast(state.data.showBalance ? "Włączono zakładkę Saldo" : "Ukryto zakładkę Saldo");
         };
@@ -3530,35 +4056,112 @@
           };
         });
 
-        document.getElementById("btnExportIcs").onclick = exportAppleCalendarIcs;
-        document.getElementById("btnExportCsv").onclick = exportAppleNumbersCsv;
+        document.getElementById("swAutoSync").onclick = (e) => {
+          state.sync.autoSync = !state.sync.autoSync;
+          e.currentTarget.classList.toggle("on", state.sync.autoSync);
+          if (!state.sync.autoSync) state.sync.pass = "";
+          else state.sync.pass = document.getElementById("inpGistPass").value;
+          saveSyncConfig();
+        };
 
-        // Universal Clipboard
+        // SYNCHRONOUS Universal Clipboard Copy (Zero await before execCommand/writeText!)
         document.getElementById("btnCopyClipboard").onclick = () => {
-          const b64 = "WYDATKI:" + btoa(unescape(encodeURIComponent(JSON.stringify(state.data))));
-          copyToClipboardSafe(b64);
-          showToast("Skopiowano stan do Schowka Apple");
+          const code = "WYDATKI1:" + encodeUtf8Base64(JSON.stringify(state.data));
+          copyTextSync(code);
+          const wrap = document.getElementById("copyStateOutputWrap");
+          const out = document.getElementById("outStateCode");
+          wrap.style.display = "flex";
+          out.value = code;
+          out.focus();
+          out.select();
+          showToast("Skopiowano kod stanu do schowka");
         };
-        document.getElementById("btnTogglePaste").onclick = () => {
-          const w = document.getElementById("pasteBoxWrap");
-          w.style.display = w.style.display === "none" ? "flex" : "none";
-        };
+
         document.getElementById("btnApplyPaste").onclick = () => {
           try {
-            const raw = document.getElementById("inpPasteCode").value.trim().replace(/^WYDATKI:/, "");
-            const parsed = JSON.parse(decodeURIComponent(escape(atob(raw))));
-            if (!Array.isArray(parsed.items)) throw new Error("Invalid");
-            state.data = { ...state.data, ...parsed, items: parsed.items.map(normalizeItem) };
-            saveData();
+            const rawInput = document.getElementById("inpPasteCode").value.trim();
+            if (!rawInput) {
+              showToast("Najpierw wklej kod stanu (⌘V) w pole tekstowe");
+              return;
+            }
+            const cleanB64 = rawInput.replace(/^WYDATKI1?:/, "").trim();
+            let jsonStr = "";
+            try {
+              jsonStr = decodeUtf8Base64(cleanB64);
+            } catch (_) {
+              jsonStr = decodeURIComponent(escape(atob(cleanB64)));
+            }
+            const parsed = JSON.parse(jsonStr);
+            const norm = normalizeVaultObject(parsed);
+            if (!norm) throw new Error("Invalid");
+
+            const prev = JSON.parse(JSON.stringify(state.data));
+            norm.isDemo = false;
+            state.data = norm;
+            saveState(true);
+            document.getElementById("inpPasteCode").value = "";
             settingsModal.classList.remove("open");
             render();
-            showToast("Wczytano stan ze schowka");
+            showToast("Wczytano dane z kodu stanu", () => {
+              state.data = prev;
+              saveState(true);
+              render();
+            });
           } catch (_) {
             showToast("Nieprawidłowy kod stanu");
           }
         };
 
-        // JSON Backup
+        // Gist Sync & Synchronous Pairing Key Copy
+        document.getElementById("btnGistPush").onclick = () => pushToGist(false);
+        document.getElementById("btnGistPull").onclick = () => pullFromGist(false);
+
+        document.getElementById("btnCopyPairKey").onclick = () => {
+          const token = document.getElementById("inpGistToken").value.trim();
+          const pass = document.getElementById("inpGistPass").value;
+          const gistId = document.getElementById("inpGistId").value.trim();
+          if (!token || !pass || !gistId) {
+            showToast("Najpierw kliknij Wyślij do chmury, aby utworzyć Gist ID");
+            return;
+          }
+          const key = "PAIR1:" + encodeUtf8Base64(JSON.stringify({ token, pass, gistId }));
+          copyTextSync(key);
+          const wrap = document.getElementById("pairKeyOutputWrap");
+          const out = document.getElementById("outPairKeyText");
+          wrap.style.display = "flex";
+          out.value = key;
+          out.focus();
+          out.select();
+          showToast("Skopiowano klucz parowania na iPhone'a");
+        };
+
+        document.getElementById("btnApplyPairKey").onclick = () => {
+          try {
+            const raw = document.getElementById("inpPairKey").value.trim();
+            if (!raw) {
+              showToast("Wklej najpierw klucz PAIR1:...");
+              return;
+            }
+            const clean = raw.replace(/^PAIR1?:/, "").trim();
+            const p = JSON.parse(decodeUtf8Base64(clean));
+            if (!p.token || !p.pass || !p.gistId) throw new Error("Incomplete");
+
+            document.getElementById("inpGistToken").value = p.token;
+            document.getElementById("inpGistPass").value = p.pass;
+            document.getElementById("inpGistId").value = p.gistId;
+            state.sync = { token: p.token, pass: p.pass, gistId: p.gistId, autoSync: true };
+            saveSyncConfig();
+            document.getElementById("inpPairKey").value = "";
+            pullFromGist(false);
+          } catch (_) {
+            showToast("Nieprawidłowy klucz parowania");
+          }
+        };
+
+        // Apple Exports & JSON Backup
+        document.getElementById("btnExportIcs").onclick = exportAppleCalendarIcs;
+        document.getElementById("btnExportCsv").onclick = exportAppleNumbersCsv;
+
         document.getElementById("btnExportJson").onclick = () => {
           const blob = new Blob([JSON.stringify(state.data, null, 2)], { type: "application/json" });
           const a = document.createElement("a");
@@ -3575,9 +4178,11 @@
           reader.onload = () => {
             try {
               const p = JSON.parse(reader.result);
-              if (!Array.isArray(p.items)) throw new Error("Invalid");
-              state.data = { ...state.data, ...p, items: p.items.map(normalizeItem) };
-              saveData();
+              const norm = normalizeVaultObject(p);
+              if (!norm) throw new Error("Invalid");
+              norm.isDemo = false;
+              state.data = norm;
+              saveState(true);
               settingsModal.classList.remove("open");
               render();
               showToast("Zaimportowano kopię JSON");
@@ -3589,60 +4194,26 @@
           ev.target.value = "";
         };
 
-        // Gist Sync & Pairing Key
-        document.getElementById("btnGistPush").onclick = pushGistEncrypted;
-        document.getElementById("btnGistPull").onclick = pullGistEncrypted;
-        document.getElementById("btnCopyPairKey").onclick = () => {
-          const token = document.getElementById("inpGistToken").value.trim();
-          const pass = document.getElementById("inpGistPass").value;
-          const gistId = document.getElementById("inpGistId").value.trim();
-          if (!token || !pass || !gistId) {
-            showToast("Najpierw zapisz sejf w Gist, aby wygenerować Gist ID");
-            return;
-          }
-          const key = "PAIR:" + btoa(unescape(encodeURIComponent(JSON.stringify({ token, pass, gistId }))));
-          copyToClipboardSafe(key);
-          showToast("Skopiowano klucz parowania na drugie urządzenie");
-        };
-        document.getElementById("btnPastePairKey").onclick = () => {
-          const w = document.getElementById("pairKeyPasteWrap");
-          w.style.display = w.style.display === "none" ? "flex" : "none";
-        };
-        document.getElementById("btnApplyPairKey").onclick = () => {
-          try {
-            const raw = document.getElementById("inpPairKey").value.trim().replace(/^PAIR:/, "");
-            const p = JSON.parse(decodeURIComponent(escape(atob(raw))));
-            document.getElementById("inpGistToken").value = p.token || "";
-            document.getElementById("inpGistPass").value = p.pass || "";
-            document.getElementById("inpGistId").value = p.gistId || "";
-            state.gist = { token: p.token || "", pass: p.pass || "", gistId: p.gistId || "" };
-            localStorage.setItem(GIST_KEY, JSON.stringify(state.gist));
-            pullGistEncrypted();
-          } catch (_) {
-            showToast("Nieprawidłowy klucz parowania");
-          }
-        };
-
-        // Demo Restore & Instant Clear with Undo Toast
         document.getElementById("btnRestoreDemo").onclick = () => {
           const prev = JSON.parse(JSON.stringify(state.data));
           state.data = buildDemoData();
-          saveData();
+          saveState(false);
           settingsModal.classList.remove("open");
           render();
-          showToast("Przywrócono dane przykładowe", () => { state.data = prev; saveData(); render(); });
+          showToast("Przywrócono dane przykładowe", () => { state.data = prev; saveState(true); render(); });
         };
 
         document.getElementById("btnClearData").onclick = () => {
           const prev = JSON.parse(JSON.stringify(state.data));
           state.data.items = [];
           state.data.paidMap = {};
-          saveData();
+          state.data.isDemo = false;
+          saveState(true);
           settingsModal.classList.remove("open");
           render();
-          showToast("Wyczyszczono dane — kliknij Cofnij, aby przywrócić", () => {
+          showToast("Wyczyszczono pozycje · kliknij Cofnij, aby przywrócić", () => {
             state.data = prev;
-            saveData();
+            saveState(true);
             render();
           });
         };
@@ -3658,8 +4229,8 @@
           state.data.balance = val;
           state.data.balanceHistory = state.data.balanceHistory || [];
           state.data.balanceHistory.unshift({ id: uid(), date: new Date().toISOString().slice(0, 10), amount: val, note });
-          state.data.balanceHistory = state.data.balanceHistory.slice(0, 25);
-          saveData();
+          state.data.balanceHistory = state.data.balanceHistory.slice(0, 30);
+          saveState(true);
           balanceModal.classList.remove("open");
           render();
           showToast("Zaktualizowano stan konta");
